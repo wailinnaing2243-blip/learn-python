@@ -2,10 +2,11 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Artwork, Icon, number, useStudy } from "./StudyShell";
+import courses from "./courses/data.json";
 import my from "./python-my.json";
 import { lessons } from "./lessons";
 
-const tracks = [
+const pythonTracks = [
   "All topics",
   "Foundations",
   "Everyday data",
@@ -21,18 +22,37 @@ const colors = [
   "#e0f7ed",
   "#fff0dc",
 ];
-const group = (i) => (i < 12 ? 1 : i < 18 ? 2 : i < 24 ? 3 : i < 28 ? 4 : 5);
-export default function Catalog() {
-  const { state, topic, setTopic } = useStudy(),
-    [filter, setFilter] = useState(0);
-  const n = state.done.length,
-    percent = Math.round((n / lessons.length) * 100);
-  const next = lessons.findIndex(
-    (_, i) => (!topic || topic === group(i)) && !state.done.includes(i),
+const pythonGroup = (i) =>
+  i < 12 ? 1 : i < 18 ? 2 : i < 24 ? 3 : i < 28 ? 4 : 5;
+
+export default function Catalog({ slug, children }) {
+  const { state, topic: pythonTopic, setTopic: setPythonTopic } = useStudy();
+  const [webTopic, setWebTopic] = useState(0);
+  const [filter, setFilter] = useState(0);
+  const course = courses[slug];
+  const title = course?.name ?? "Python";
+  const units = course?.units ?? lessons;
+  const completed = course ? (state.web?.[slug] ?? []) : state.done;
+  const tracks = course
+    ? ["All topics", "Foundations", "Coding labs"]
+    : pythonTracks;
+  const [topic, setTopic] = course
+    ? [webTopic, setWebTopic]
+    : [pythonTopic, setPythonTopic];
+  const group = (i) => (course ? (units[i].tests ? 2 : 1) : pythonGroup(i));
+  const n = completed.length,
+    percent = Math.round((n / units.length) * 100);
+  const next = units.findIndex(
+    (_, i) => (!topic || topic === group(i)) && !completed.includes(i),
   );
-  const items = lessons
-    .map(([title, , time, emoji], i) => {
-      const done = state.done.includes(i);
+  const items = units
+    .map((u, i) => {
+      const [name, desc, time, emoji] = course
+        ? [u.title, u.body.split("။")[0] + "။", null, null]
+        : [u[0], my[i][0], u[2], u[3]];
+      const done = completed.includes(i);
+      const draft = course ? state.webDraft?.[slug + "-" + i] : state.draft[i];
+      const href = (course ? "/courses/" + slug : "/lessons") + "/" + (i + 1);
       if (
         (topic && topic !== group(i)) ||
         (filter === 1 && done) ||
@@ -40,23 +60,32 @@ export default function Catalog() {
       )
         return null;
       return (
-        <Link key={i} className="row" href={"/lessons/" + (i + 1)}>
+        <Link key={i} className="row" href={href}>
           <div className="tile" style={{ background: colors[i % 6] }}>
-            {emoji}
+            {emoji ?? <Icon name={u.tests ? "code" : "book"} />}
           </div>
           <div className="info">
             <div className={"small " + (done ? "done" : "")}>
               Lesson {number(i)} · {tracks[group(i)]}
               {done && " · Completed"}
             </div>
-            <div className="name">{title}</div>
+            <div className="name">{name}</div>
             <div className="desc" lang="my">
-              {my[i][0]}
+              {desc}
             </div>
           </div>
           <div className="meta">
-            <Icon name="clock" />
-            {time} min
+            {time ? (
+              <>
+                <Icon name="clock" />
+                {time} min
+              </>
+            ) : u.tests ? (
+              u.tests.filter((t) => typeof t === "string" || t[0] === "text")
+                .length + " checks"
+            ) : (
+              "Quiz"
+            )}
           </div>
           <span className={"btn " + (i === next ? "primary" : "")}>
             {done ? (
@@ -64,7 +93,7 @@ export default function Catalog() {
                 <Icon name="check" />
                 Review
               </>
-            ) : state.draft[i] != null ? (
+            ) : draft != null ? (
               "Resume"
             ) : (
               "Start lesson"
@@ -79,14 +108,14 @@ export default function Catalog() {
       <section className="hero">
         <Artwork />
         <div className="tag">
-          <Icon name="leaf" /> Beginner to practical Python
+          <Icon name="leaf" /> {title} course
         </div>
-        <h1>Learn Python</h1>
-        <p>အခြေခံကနေ လက်တွေ့ Project အထိ</p>
+        <h1>Learn {title}</h1>
+        <p lang="my">{course?.summary ?? "အခြေခံကနေ လက်တွေ့ Project အထိ"}</p>
         <div className="progress">
           <div className="flex">
             <span>
-              {n} of {lessons.length} lessons completed
+              {n} of {units.length} lessons completed
             </span>
             <span>{percent}%</span>
           </div>
@@ -95,6 +124,16 @@ export default function Catalog() {
           </div>
         </div>
       </section>
+      <div className="courseTools">
+        <Link
+          className="back"
+          href={course ? "/playground/" + slug : "/playground"}
+        >
+          <Icon name="code" />
+          Open {title} Playground →
+        </Link>
+        {children}
+      </div>
       <div className="heading flex">
         <h2>Course lessons</h2>
         <div className="filter">

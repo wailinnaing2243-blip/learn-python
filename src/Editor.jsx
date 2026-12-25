@@ -1,9 +1,9 @@
 "use client";
-import Link from "next/link";
+import LessonLayout, { CodePanel } from "./LessonLayout";
 import { useEffect, useRef, useState } from "react";
 import my from "./python-my.json";
 import { lessons } from "./lessons";
-import { Icon, number, useStudy } from "./StudyShell";
+import { useStudy } from "./StudyShell";
 
 const emptyOutput = "Run your code to see the result.";
 export default function Editor({ index }) {
@@ -121,108 +121,79 @@ export default function Editor({ index }) {
       edit(area.value);
     }
   }
+
+  const panel = (
+    <CodePanel
+      course="Python"
+      file="main.py"
+      free={free}
+      code={code}
+      onChange={edit}
+      onKeyDown={keyDown}
+      onRun={run}
+      onReset={reset}
+      busy={busy}
+      locked={busy}
+      onStop={
+        busy
+          ? () => {
+              stop();
+              setBusy(false);
+              setOutput("Stopped");
+            }
+          : undefined
+      }
+      output={output}
+      feedback={feedback}
+      status={status}
+    />
+  );
+  if (free) return panel;
   return (
-    <>
-      <Link href="/" className="back">
-        <Icon name="book" /> All lessons
-      </Link>
-      <div className={free ? "wide" : ""}>
-        <div className="small">
-          {free
-            ? "Python editor"
-            : "Lesson " +
-              number(index) +
-              " of " +
-              lessons.length +
-              " · " +
-              time +
-              " min"}
-        </div>
-        <h1>{title}</h1>
-        <div className={free ? "wide" : "study"}>
-          {!free && (
-            <article className="box">
-              <h2>1. Learn</h2>
-              <p lang="my">{my[index][1]}</p>
-              <pre id="example">{example}</pre>
-              <h2>2. Try it</h2>
-              <p lang="my">နမူနာကို Run code နှိပ်ပြီး စမ်းကြည့်ပါ။ {my[index][2]}</p>
-              {checks && (
-                <p className="note">
-                  နမူနာ print ကို ထားပေးပါ။ ထပ်ဆောင်းစစ်ဆေးချက် {checks.length} ခုလုံး
-                  အောင်ရပါမယ်။
-                </p>
-              )}
-              <strong>Expected output</strong>
-              <pre id="target">{target}</pre>
-              <details>
-                <summary>Hint</summary>
-                <p lang="my">{my[index][3]}</p>
-              </details>
-              <details>
-                <summary>Show solution</summary>
-                <pre id="solution">{solution}</pre>
-              </details>
-              {extension && (
-                <details>
-                  <summary>Try on your computer</summary>
-                  <p>ဒီလေ့ကျင့်ခန်းကို ကိုယ့်စက်မှာ Python 3 နဲ့ စမ်းကြည့်ပါ။</p>
-                  <pre id="desktop">{extension}</pre>
-                </details>
-              )}
-            </article>
+    <LessonLayout
+      course="Python"
+      base="/"
+      index={index}
+      total={lessons.length}
+      title={title}
+      time={time}
+      done={state.done.includes(index)}
+      body={my[index][1]}
+      example={example}
+      challenge={
+        <>
+          <p lang="my">နမူနာကို Run code နှိပ်ပြီး စမ်းကြည့်ပါ။ {my[index][2]}</p>
+          {checks && (
+            <p className="note">
+              နမူနာ print ကို ထားပေးပါ။ ထပ်ဆောင်းစစ်ဆေးချက် {checks.length} ခုလုံး
+              အောင်ရပါမယ်။
+            </p>
           )}
-          <section className="box">
-            <div className="flex">
-              <h2>{free ? "Your code" : "3. Run your code"}</h2>
-              <button id="reset" disabled={busy} onClick={reset}>
-                Reset code
-              </button>
-            </div>
-            <textarea
-              aria-label="Python code"
-              spellCheck={false}
-              autoCapitalize="off"
-              rows={free ? 13 : checks ? 15 : 9}
-              value={code}
-              disabled={busy}
-              onKeyDown={keyDown}
-              onChange={(e) => edit(e.target.value)}
-            />
-            <div className="flex">
-              <button
-                id="run"
-                className="primary"
-                disabled={busy}
-                onClick={run}
-              >
-                Run code
-              </button>
-              <span className="desc">Ctrl + Enter</span>
-            </div>
-            <h3 style={{ marginTop: 24 }}>Output</h3>
-            <pre id="out" aria-live="polite">
-              {output}
-            </pre>
-            <div id="feedback" className={status} role="status">
-              {feedback}
-            </div>
-            <div id="next">
-              {!free &&
-                state.done.includes(index) &&
-                (index === lessons.length - 1 ? (
-                  <Link className="btn" href="/">
-                    View course progress
-                  </Link>
-                ) : (
-                  <Link className="btn" href={"/lessons/" + (index + 2)}>
-                    Next lesson
-                  </Link>
-                ))}
-            </div>
-          </section>
-        </div>
-      </div>
-    </>
+          <strong>Expected output</strong>
+          <pre id="target">{target}</pre>
+        </>
+      }
+      resources={
+        <>
+          <details>
+            <summary>Hint</summary>
+            <p lang="my">{my[index][3]}</p>
+          </details>
+          <details>
+            <summary>Show solution</summary>
+            <pre id="solution">{solution}</pre>
+          </details>
+          {extension && (
+            <details>
+              <summary>Try on your computer</summary>
+              <p>ဒီလေ့ကျင့်ခန်းကို ကိုယ့်စက်မှာ Python 3 နဲ့ စမ်းကြည့်ပါ။</p>
+              <pre id="desktop">{extension}</pre>
+            </details>
+          )}
+        </>
+      }
+    >
+      {panel}
+    </LessonLayout>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
 import { useStudy } from "../StudyShell";
+import { CodePanel } from "../LessonLayout";
 import courses from "./data.json";
 
 const examples = {
@@ -112,113 +113,82 @@ export default function WebEditor({ slug, unit, index, onPass }) {
       edit(t.value);
     }
   }
+
+  const file = {
+    react: "App.jsx",
+    vue: "App.vue",
+    node: "app.mjs",
+    javascript: "main.js",
+  }[slug];
+  const options = slug === "node" && (
+    <>
+      <div className="args">
+        <label>
+          CLI arguments
+          <input value={args} onChange={(e) => setArgs(e.target.value)} />
+        </label>
+        <label>
+          HTTP GET
+          <input value={url} onChange={(e) => setUrl(e.target.value)} />
+        </label>
+      </div>
+      <details>
+        <summary>Browser Node API · supported modules</summary>
+        <p lang="my">
+          ဖိုင်တွေကို Run တစ်ကြိမ်အတွက်သာ သိမ်းပါတယ်။ HTTP GET ကို browser ထဲမှာပဲ စမ်းသပ်ပါတယ်။ တကယ့်
+          server ဖွင့်ဖို့၊ npm package ထည့်ဖို့ ကိုယ့်စက်မှာ Node.js သုံးပါ။
+        </p>
+        <code>
+          fs, fs/promises, path, events, buffer, assert, stream, process, url,
+          http (GET)
+        </code>
+      </details>
+    </>
+  );
   return (
-    <div className="lab">
-      {!unit && <h1>{courses[slug].name} Playground</h1>}
-      <div className="study">
-        <article className="box">
-          <div className="flex">
-            <strong>
-              {
-                {
-                  react: "App.jsx",
-                  vue: "App.vue",
-                  node: "app.mjs",
-                  javascript: "JavaScript",
-                }[slug]
-              }
-            </strong>
-            <button
-              id="reset"
-              onClick={() => {
-                dispose();
-                edit(initial);
-                setOutput("");
-              }}
-            >
-              Reset code
-            </button>
-          </div>
-          <textarea
-            spellCheck={false}
-            autoCapitalize="off"
-            aria-label={courses[slug].name + " code"}
-            value={code}
-            onChange={(e) => edit(e.target.value)}
-            onKeyDown={keyDown}
-            rows={Math.min(24, Math.max(12, initial.split("\n").length + 3))}
-          />
-          {slug === "node" && (
-            <>
-              <div className="args">
-                <label>
-                  CLI arguments
-                  <input
-                    value={args}
-                    onChange={(e) => setArgs(e.target.value)}
-                  />
-                </label>
-                <label>
-                  HTTP GET
-                  <input value={url} onChange={(e) => setUrl(e.target.value)} />
-                </label>
-              </div>
-              <details>
-                <summary>Browser Node API · supported modules</summary>
-                <p lang="my">
-                  ဖိုင်တွေကို Run တစ်ကြိမ်အတွက်သာ သိမ်းပါတယ်။ HTTP GET ကို browser ထဲမှာပဲ
-                  စမ်းသပ်ပါတယ်။ တကယ့် server ဖွင့်ဖို့၊ npm package ထည့်ဖို့ ကိုယ့်စက်မှာ Node.js
-                  သုံးပါ။
-                </p>
-                <code>
-                  fs, fs/promises, path, events, buffer, assert, stream,
-                  process, url, http (GET)
-                </code>
-              </details>
-            </>
-          )}
-          <div className="flex">
-            <button className="primary" id="run" onClick={run}>
-              Run code
-            </button>
-            <button
-              onClick={() => {
+    <>
+      {!preview && <div hidden ref={frame} />}
+      <CodePanel
+        free={!unit}
+        course={courses[slug].name}
+        file={file}
+        code={code}
+        onChange={edit}
+        onKeyDown={keyDown}
+        onRun={run}
+        onReset={() => {
+          dispose();
+          edit(initial);
+          setOutput("");
+        }}
+        onStop={
+          job.current
+            ? () => {
                 dispose();
                 setStatus("stopped");
-              }}
-            >
-              Stop
-            </button>
-            <small>Ctrl + Enter</small>
-          </div>
-        </article>
-        <section className="box">
-          <h2>{preview ? "Live preview" : "Console"}</h2>
-          <div ref={frame} hidden={!preview} className="preview" />
-          {preview && <strong>Console</strong>}
-          <pre id="out" className={status === "error" ? "error" : ""}>
-            {output ||
-              (status === "running"
-                ? "Running…"
-                : status
-                  ? "(No output)"
-                  : "Run your code to see the result.")}
-          </pre>
-          <div role="status" className="done">
-            {status === "passed"
-              ? "✓ စစ်ဆေးချက်အားလုံး အောင်ပါတယ်။"
-              : status === "stopped"
-                ? "Stopped"
-                : ""}
-          </div>
-          {unit?.solution && (
-            <details>
-              <summary>Show solution</summary>
-              <pre id="solution">{unit.solution}</pre>
-            </details>
-          )}
-        </section>
-      </div>
-    </div>
+              }
+            : undefined
+        }
+        busy={status === "running"}
+        options={options}
+        preview={preview ? <div ref={frame} className="preview" /> : null}
+        output={
+          output ||
+          (status === "running"
+            ? "Running…"
+            : status
+              ? "(No output)"
+              : "Run your code to see the result.")
+        }
+        status={status === "error" ? "error" : "done"}
+        feedback={
+          status === "passed"
+            ? "✓ စစ်ဆေးချက်အားလုံး အောင်ပါတယ်။"
+            : status === "stopped"
+              ? "Stopped"
+              : ""
+        }
+      />
+    </>
   );
 }
