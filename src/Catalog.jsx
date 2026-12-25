@@ -11,6 +11,7 @@ const tracks = [
   "Everyday data",
   "Automation",
   "Testing & projects",
+  "Algorithms & projects",
 ];
 const colors = [
   "#fff2d4",
@@ -20,7 +21,7 @@ const colors = [
   "#e0f7ed",
   "#fff0dc",
 ];
-const group = (i) => (i < 12 ? 1 : i < 18 ? 2 : i < 24 ? 3 : 4);
+const group = (i) => (i < 12 ? 1 : i < 18 ? 2 : i < 24 ? 3 : i < 28 ? 4 : 5);
 export default function Catalog() {
   const { state, topic, setTopic } = useStudy(),
     [filter, setFilter] = useState(0);

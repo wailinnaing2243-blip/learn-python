@@ -573,3 +573,56 @@ textarea {
     overflow-wrap: anywhere;
   }
 }
+
+.labLink {
+  width: fit-content;
+  margin: 16px 0;
+}
+.preview iframe {
+  display: block;
+  background: white;
+  width: 100%;
+  min-height: 245px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  margin: 14px 0;
+}
+.lab textarea {
+  font-size: 14px;
+  padding: 14px;
+  line-height: 1.55;
+}
+.lab .flex {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.args {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 14px;
+}
+.args input {
+  width: 100%;
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  background: var(--bg);
+  padding: 9px;
+  border-radius: 8px;
+}
+.lab details {
+  overflow-wrap: anywhere;
+}
+.labTask {
+  margin-top: 20px;
+}
+.lab #solution {
+  max-height: 420px;
+  overflow: auto;
+}
+#next {
+  margin: 20px 0;
+}
+.study:has(+ .lab) section {
+  position: static;
+}

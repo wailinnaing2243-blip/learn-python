@@ -2,13 +2,26 @@
   "name": "pytrail",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build --webpack",
+    "dev": "node runtime/build.mjs && next dev",
+    "build": "node runtime/build.mjs && next build --webpack",
     "start": "next start"
   },
   "dependencies": {
+    "@vue/compiler-sfc": "^3.5.48",
+    "acorn": "^8.19.2",
+    "acorn-walk": "^8.3.5",
+    "assert": "^2.1.0",
+    "buffer": "^6.0.3",
+    "esbuild": "^0.28.2",
+    "events": "^3.3.0",
+    "memfs": "^4.80.1",
     "next": "16.5.3",
+    "path-browserify": "^1.0.1",
+    "process": "^0.11.10",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "stream-browserify": "^3.0.0",
+    "sucrase": "^3.35.1",
+    "vue": "^3.5.48"
   }
 }

@@ -79,6 +79,9 @@ export function StudyShell({ children }) {
       localStorage.setItem("pytrail1", JSON.stringify(next));
     } catch {}
   }
+  const playing = path.startsWith("/playground");
+  const active = path.split("/")[2];
+  const course = Object.hasOwn(courses, active) ? active : null;
   return (
     <StudyContext.Provider value={{ state, update, topic, setTopic }}>
       <header>
@@ -90,20 +93,16 @@ export function StudyShell({ children }) {
           <nav>
             <Link
               id="home"
-              className={path === "/playground" ? "" : "active"}
-              href={
-                path.startsWith("/courses/")
-                  ? path.split("/").slice(0, 3).join("/")
-                  : "/"
-              }
+              className={playing ? "" : "active"}
+              href={course ? "/courses/" + course : "/"}
             >
               <Icon name="book" />
               Lessons
             </Link>
             <Link
-              className={path === "/playground" ? "active" : ""}
+              className={playing ? "active" : ""}
               id="play"
-              href="/playground"
+              href={course ? "/playground/" + course : "/playground"}
             >
               <Icon name="code" />
               Playground
@@ -122,15 +121,15 @@ export function StudyShell({ children }) {
       <main className="wrap">
         <div className="courseTabs" role="navigation" aria-label="Courses">
           <Link
-            href="/"
-            aria-current={path.startsWith("/courses/") ? undefined : "page"}
+            href={playing ? "/playground" : "/"}
+            aria-current={course ? undefined : "page"}
           >
             Python
           </Link>
           {Object.entries(courses).map(([id, c]) => (
             <Link
               key={id}
-              href={"/courses/" + id}
+              href={(playing ? "/playground/" : "/courses/") + id}
               aria-current={path.split("/")[2] === id ? "page" : undefined}
             >
               {c.name}

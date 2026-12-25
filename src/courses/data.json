@@ -80,6 +80,126 @@
         ],
         "answer": 0,
         "why": "as က မူရင်း export နာမည်ကို မပြောင်းဘဲ ကိုယ့်ဖိုင်မှာ နာမည်အသစ်နဲ့ ခေါ်ခွင့်ပေးတယ်။"
+      },
+      {
+        "title": "Group transactions",
+        "body": "အမျိုးအစားတူတဲ့ ငွေစာရင်းတွေကို bucket တစ်ခုစီမှာ စုပါ။ reduce က အရင်အဆင့်ရဲ့ စုစုပေါင်းကို နောက်အဆင့်ဆီ ပို့ပေးတယ်။",
+        "task": "rows ထဲက [category, amount] အတွဲတွေကို ပေါင်းပြီး category အလိုက် object ပြန်ပေးပါ။ အနုတ်ကိုပါ ထည့်တွက်ပါ။",
+        "starter": "function totals(rows) {\n  // TODO\n}",
+        "solution": "function totals(rows) {\n  return rows.reduce((out, [key, n]) => {\n    out[key] = (out[key] ?? 0) + n;\n    return out;\n  }, Object.create(null));\n}",
+        "tests": [
+          "totals([[\"tea\",3],[\"tea\",-1]]).tea===2",
+          "Object.keys(totals([])).length===0",
+          "totals([[\"a\",1],[\"b\",4]]).b===4"
+        ]
+      },
+      {
+        "title": "Closures · Rate counter",
+        "body": "အပြင် function ပြီးသွားလည်း အတွင်း function က မိမိဖန်တီးချိန်က variable ကို ဆက်သုံးနိုင်တယ်။ Counter တစ်ခုစီမှာ သီးခြားတန်ဖိုးရှိရမယ်။",
+        "task": "စတင်တန်ဖိုးကို မှတ်ထားပြီး ခေါ်တိုင်း step ပေါင်းပေးတဲ့ function ပြန်ပေးပါ။ step မပေးရင် 1 တိုးပါ။",
+        "starter": "function counter(start) {\n  // TODO\n}",
+        "solution": "function counter(start) {\n  return (step = 1) => (start += step);\n}",
+        "tests": [
+          "counter(4)()===5",
+          "counter(5)(-3)===2",
+          "(()=>{const a=counter(0),b=counter(3);return a()===1&&a()===2&&b()===4})()"
+        ]
+      },
+      {
+        "title": "Sliding window",
+        "body": "ဆက်တိုက် k ရက်စာ အမြတ်အများဆုံးကို ရှာတဲ့အခါ အဟောင်းဆုံးတန်ဖိုးကို နှုတ်ပြီး အသစ်ကို ပေါင်းရင် ပြန်စုပေါင်းစရာ မလိုဘူး။",
+        "task": "အကောင်းဆုံး k ခုဆက်တိုက် ပေါင်းလဒ်ကို ပြန်ပေးပါ။ k က 1 ကနေ စာရင်းအရှည်အထိ ဖြစ်ရမယ်။ မကိုက်ရင် null ပြန်ပေးပါ။",
+        "starter": "function peak(xs, k) {\n  // TODO\n}",
+        "solution": "function peak(xs, k) {\n  if (k < 1 || k > xs.length) return null;\n  let sum = xs.slice(0, k).reduce((a, b) => a + b, 0),\n    best = sum;\n  for (let i = k; i < xs.length; i++) {\n    sum += xs[i] - xs[i - k];\n    best = Math.max(best, sum);\n  }\n  return best;\n}",
+        "tests": [
+          "peak([2,1,8,3],2)===11",
+          "peak([-5,-3,-9],1)===-3",
+          "peak([],1)===null"
+        ]
+      },
+      {
+        "title": "Recursive trees",
+        "body": "Tree ရဲ့ ကိုင်းတစ်ခုစီမှာ ပုံစံတူ ကိုင်းငယ်တွေ ပါနိုင်တယ်။ children မရှိတဲ့အဆင့်မှာ recursion ကို ရပ်ပါ။",
+        "task": "node တစ်ခုစီရဲ့ value နဲ့ children အားလုံးရဲ့ ပေါင်းလဒ်ကို ပြန်ပေးပါ။",
+        "starter": "function sumTree(node) {\n  // TODO\n}",
+        "solution": "function sumTree(node) {\n  return (\n    node.value +\n    (node.children ?? []).reduce(\n      (n, c) => n + sumTree(c),\n      0,\n    )\n  );\n}",
+        "tests": [
+          "sumTree({value:5})===5",
+          "sumTree({value:2,children:[{value:3},{value:4,children:[{value:1}]}]})===10",
+          "sumTree({value:-1,children:[]})===-1"
+        ]
+      },
+      {
+        "title": "Immutable updates",
+        "body": "စာရင်းပြင်တဲ့အခါ item အားလုံးကို copy လုပ်ရင် ပြောင်းလဲမှုကို ခွဲသိရခက်တယ်။ ပြင်တဲ့ item ကိုပဲ spread သုံးပြီး အသစ်ဆောက်ပါ။",
+        "task": "id ကိုက်တဲ့ item ရဲ့ qty ကို delta ပေါင်းပါ။ 0 အောက်မကျစေရပါ။ မကိုက်တဲ့ item ကို မူလ reference အတိုင်း ထားပါ။",
+        "starter": "function adjust(items, id, delta) {\n  // TODO\n}",
+        "solution": "function adjust(items, id, delta) {\n  return items.map((it) =>\n    it.id === id\n      ? { ...it, qty: Math.max(0, it.qty + delta) }\n      : it,\n  );\n}",
+        "tests": [
+          "adjust([{id:1,qty:2}],1,-4)[0].qty===0",
+          "adjust([{id:2,qty:5}],2,2)[0].qty===7",
+          "(()=>{const x={id:1,qty:2},y={id:2};const r=adjust([x,y],1,1);return x.qty===2&&r[1]===y})()"
+        ]
+      },
+      {
+        "title": "Interval merging",
+        "body": "အစချိန်အလိုက် စီထားရင် နောက်ချိန်တစ်ခုက နောက်ဆုံးစုထားတဲ့ အပိုင်းနဲ့ ဆက်မဆက်ပဲ စစ်ဖို့လိုတယ်။",
+        "task": "ထပ်နေတဲ့၊ အစွန်းချင်းထိတဲ့ [start,end] အတွဲတွေကို ပေါင်းပါ။ အချိန်အစဉ်လိုက် ပြန်ပေးပြီး မူရင်းကို မပြင်ပါနဲ့။",
+        "starter": "function merge(slots) {\n  // TODO\n}",
+        "solution": "function merge(slots) {\n  const out = [];\n  for (const [a, b] of [...slots].sort(\n    (x, y) => x[0] - y[0],\n  )) {\n    const last = out.at(-1);\n    if (last && a <= last[1])\n      last[1] = Math.max(last[1], b);\n    else out.push([a, b]);\n  }\n  return out;\n}",
+        "tests": [
+          "JSON.stringify(merge([[4,6],[1,4],[8,9]]))===\"[[1,6],[8,9]]\"",
+          "merge([]).length===0",
+          "merge([[1,9],[3,5]])[0][1]===9"
+        ]
+      },
+      {
+        "title": "Async retries",
+        "body": "Promise ပျက်တဲ့အခါမှ ပြန်ခေါ်ပါ။ try ထဲမှာ await မလုပ်ဘဲ Promise ကို return လုပ်လိုက်ရင် နောက်မှဖြစ်တဲ့ rejection ကို အဲဒီ catch က ဖမ်းမရဘူး။",
+        "task": "task ကို အများဆုံး limit ကြိမ် စမ်းပါ။ ပထမဆုံး အောင်မြင်တဲ့ တန်ဖိုးကို ပြန်ပေးပြီး အားလုံးကျရင် null ပြန်ပေးပါ။",
+        "starter": "async function retry(task, limit) {\n  // TODO\n}",
+        "solution": "async function retry(task, limit) {\n  for (let i = 0; i < limit; i++) {\n    try {\n      return await task();\n    } catch {}\n  }\n  return null;\n}",
+        "tests": [
+          "(await retry(async()=>7,2))===7",
+          "(await retry(async()=>{throw Error()},2))===null",
+          "(await (async()=>{let n=0;return retry(async()=>{if(++n<3)throw Error();return n},3)})())===3"
+        ]
+      },
+      {
+        "title": "Parallel batches",
+        "body": "Promise.all က အလုပ်ပြီးတဲ့ အစဉ် မတူလည်း ထည့်ပေးတဲ့ အစဉ်အတိုင်း ပြန်ပေးတယ်။ တစ်ကြိမ်မှာ တစ်စုသာ စခိုင်းရင် တစ်ပြိုင်နက် အလုပ်များလွန်းတာ လျှော့နိုင်တယ်။",
+        "task": "task function စာရင်းကို size ခုစီ တစ်ပြိုင်နက် run ပါ။ အစုတစ်စု ပြီးမှ နောက်အစု စပါ။ size က အပေါင်းကိန်းပြည့်ပါ။",
+        "starter": "async function batch(tasks, size) {\n  // TODO\n}",
+        "solution": "async function batch(tasks, size) {\n  const out = [];\n  for (let i = 0; i < tasks.length; i += size)\n    out.push(\n      ...(await Promise.all(\n        tasks.slice(i, i + size).map((fn) => fn()),\n      )),\n    );\n  return out;\n}",
+        "tests": [
+          "(await batch([],2)).length===0",
+          "(await batch([async()=>2,async()=>4,async()=>1],2)).join()===\"2,4,1\"",
+          "(await (async()=>{let n=0,max=0;const fn=async()=>{max=Math.max(max,++n);await Promise.resolve();n--};await batch([fn,fn,fn],2);return max})())===2"
+        ]
+      },
+      {
+        "title": "Cache · LRU",
+        "body": "Map ရဲ့ key အစဉ်က ထည့်တဲ့အစဉ်ကို မှတ်ထားတယ်။ လတ်တလောသုံးတဲ့ key ကို ဖျက်ပြီး ပြန်ထည့်ရင် နောက်ဆုံးနေရာ ရောက်မယ်။",
+        "task": "key တစ်ခုချင်း ဖတ်ပြီး လတ်တလောသုံးတဲ့ limit ခုကို အဟောင်းဆုံးမှ အသစ်ဆုံးသို့ ပြန်ပေးပါ။",
+        "starter": "function recent(keys, limit) {\n  // TODO\n}",
+        "solution": "function recent(keys, limit) {\n  const seen = new Map();\n  for (const k of keys) {\n    seen.delete(k);\n    seen.set(k, true);\n    if (seen.size > limit)\n      seen.delete(seen.keys().next().value);\n  }\n  return [...seen.keys()];\n}",
+        "tests": [
+          "recent([\"a\",\"b\",\"a\",\"c\"],2).join()===\"a,c\"",
+          "recent([1,2,1],2).join()===\"2,1\"",
+          "recent([3],0).length===0"
+        ]
+      },
+      {
+        "title": "Project · Dependency planner",
+        "body": "အလုပ်တစ်ခုကို မစခင် အရင်ပြီးရမယ့် အလုပ်တွေ ရှိတယ်။ လက်ရှိလိုက်ရှာဆဲ node ကို ထပ်တွေ့ရင် စက်ဝိုင်းဖြစ်နေတယ်။",
+        "task": "graph ထဲက အလုပ်တွေကို လိုအပ်ချက်အရင်ပြီးတဲ့ အစဉ် စီပါ။ Object.keys အစဉ်နဲ့ ဝင်ပြီး dependency စာရင်းကို အစဉ်လိုက် အရင်သွားပါ။ cycle ရှိရင် null ပြန်ပါ။",
+        "starter": "function plan(graph) {\n  // TODO\n}",
+        "solution": "function plan(graph) {\n  const done = new Set(),\n    active = new Set();\n  function visit(k) {\n    if (active.has(k)) return false;\n    if (done.has(k)) return true;\n    active.add(k);\n    if (!(graph[k] ?? []).every(visit)) return false;\n    active.delete(k);\n    done.add(k);\n    return true;\n  }\n  return Object.keys(graph).every(visit)\n    ? [...done]\n    : null;\n}",
+        "tests": [
+          "plan({ship:[\"test\"],test:[\"build\"],build:[]}).join()===\"build,test,ship\"",
+          "plan({a:[\"b\"],b:[\"a\"]})===null",
+          "plan({a:[\"c\"],b:[\"c\"],c:[]}).join()===\"c,a,b\""
+        ]
       }
     ]
   },
@@ -190,6 +310,719 @@
         ],
         "answer": 2,
         "why": "အရေအတွက်က 1 ကနေ 0၊ 0၊ 1 ဖြစ်သွားတယ်။ တစ်ခုကို 4 ကျတယ်။"
+      },
+      {
+        "title": "Bounded stepper",
+        "body": "အရေအတွက် အနည်းဆုံးနဲ့ အများဆုံးကို တစ်နေရာတည်းမှာ စစ်ရင် ခလုတ်နှစ်ခုလုံးအတွက် စည်းမျဉ်း တူမယ်။",
+        "task": "စတင်တန်ဖိုး 1 ကို တစ်ကြိမ် 1 စီပြောင်းပါ။ 0 နဲ့ 2 ကြားမှာ ထိန်းပါ။ transition နဲ့ result ကို ပြင်ပါ။",
+        "starter": "import { useState } from \"react\";\nconst labels = [\"Minus\", \"Plus\"];\n\nfunction transition(prev, action) {\n  const label = labels[action];\n  return prev; // TODO: update state\n}\nexport default function App() {\n  const [value, setValue] = useState(1);\n  const result = \"TODO\";\n  return (\n    <section>\n      {labels.map((name, i) => (\n        <button\n          key={name}\n          id={\"b\" + i}\n          onClick={() =>\n            setValue((prev) => transition(prev, i))\n          }\n        >\n          {name}\n        </button>\n      ))}\n      <output>{result}</output>\n    </section>\n  );\n}",
+        "solution": "import { useState } from \"react\";\nconst labels = [\"Minus\", \"Plus\"];\n\nfunction transition(prev, action) {\n  const label = labels[action];\n  return Math.min(\n    2,\n    Math.max(0, prev + (action === 0 ? -1 : 1)),\n  );\n}\nexport default function App() {\n  const [value, setValue] = useState(1);\n  const result = value;\n  return (\n    <section>\n      {labels.map((name, i) => (\n        <button\n          key={name}\n          id={\"b\" + i}\n          onClick={() =>\n            setValue((prev) => transition(prev, i))\n          }\n        >\n          {name}\n        </button>\n      ))}\n      <output>{result}</output>\n    </section>\n  );\n}",
+        "tests": [
+          [
+            "text",
+            "output",
+            "1"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "0"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "0"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "1"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "2"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "2"
+          ]
+        ]
+      },
+      {
+        "title": "Shopping totals",
+        "body": "စုစုပေါင်းနဲ့ ပို့ခကို လက်ရှိအရေအတွက်ကနေ တစ်ခါတည်း တွက်နိုင်တယ်။ သီးခြား သိမ်းရင် တစ်ခုနဲ့တစ်ခု မကိုက်တာ ဖြစ်နိုင်တယ်။",
+        "task": "တစ်ခု 12 တန်တယ်။ 3 ခုအောက် ပို့ခ 5၊ 3 ခုနဲ့အထက် အခမဲ့ပါ။ ခလုတ်နှိပ်တိုင်း တစ်ခုတိုးပြီး ကျသင့်ငွေ ပြပါ။ transition နဲ့ result ကို ပြင်ပါ။",
+        "starter": "import { useState } from \"react\";\nconst labels = [\"Add\"];\n\nfunction transition(prev, action) {\n  const label = labels[action];\n  return prev; // TODO: update state\n}\nexport default function App() {\n  const [value, setValue] = useState(1);\n  const result = \"TODO\";\n  return (\n    <section>\n      {labels.map((name, i) => (\n        <button\n          key={name}\n          id={\"b\" + i}\n          onClick={() =>\n            setValue((prev) => transition(prev, i))\n          }\n        >\n          {name}\n        </button>\n      ))}\n      <output>{result}</output>\n    </section>\n  );\n}",
+        "solution": "import { useState } from \"react\";\nconst labels = [\"Add\"];\n\nfunction transition(prev, action) {\n  const label = labels[action];\n  return prev + 1;\n}\nexport default function App() {\n  const [value, setValue] = useState(1);\n  const result = value * 12 + (value < 3 ? 5 : 0);\n  return (\n    <section>\n      {labels.map((name, i) => (\n        <button\n          key={name}\n          id={\"b\" + i}\n          onClick={() =>\n            setValue((prev) => transition(prev, i))\n          }\n        >\n          {name}\n        </button>\n      ))}\n      <output>{result}</output>\n    </section>\n  );\n}",
+        "tests": [
+          [
+            "text",
+            "output",
+            "17"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "29"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "36"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "48"
+          ]
+        ]
+      },
+      {
+        "title": "Toggle selections",
+        "body": "ရွေးထားတဲ့ ID ကို စာရင်းထဲမှာ ရှာပြီး ရှိရင် ဖယ်ပါ။ မရှိရင် အသစ်ထည့်ပါ။ မူလအစဉ်ကို ထိန်းဖို့ filter သုံးနိုင်တယ်။",
+        "task": "Tea နဲ့ Rice ကို အဖွင့်အပိတ် လုပ်နိုင်အောင် ရေးပါ။ ရွေးထားတဲ့ အစဉ်အတိုင်း + နဲ့ ဆက်ပြပြီး ဗလာဆို Empty ပြပါ။ transition နဲ့ result ကို ပြင်ပါ။",
+        "starter": "import { useState } from \"react\";\nconst labels = [\"Tea\", \"Rice\"];\n\nfunction transition(prev, action) {\n  const label = labels[action];\n  return prev; // TODO: update state\n}\nexport default function App() {\n  const [value, setValue] = useState([]);\n  const result = \"TODO\";\n  return (\n    <section>\n      {labels.map((name, i) => (\n        <button\n          key={name}\n          id={\"b\" + i}\n          onClick={() =>\n            setValue((prev) => transition(prev, i))\n          }\n        >\n          {name}\n        </button>\n      ))}\n      <output>{result}</output>\n    </section>\n  );\n}",
+        "solution": "import { useState } from \"react\";\nconst labels = [\"Tea\", \"Rice\"];\n\nfunction transition(prev, action) {\n  const label = labels[action];\n  return prev.includes(label)\n    ? prev.filter((x) => x !== label)\n    : [...prev, label];\n}\nexport default function App() {\n  const [value, setValue] = useState([]);\n  const result = value.join(\"+\") || \"Empty\";\n  return (\n    <section>\n      {labels.map((name, i) => (\n        <button\n          key={name}\n          id={\"b\" + i}\n          onClick={() =>\n            setValue((prev) => transition(prev, i))\n          }\n        >\n          {name}\n        </button>\n      ))}\n      <output>{result}</output>\n    </section>\n  );\n}",
+        "tests": [
+          [
+            "text",
+            "output",
+            "Empty"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "Tea"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "Tea+Rice"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "Rice"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "Empty"
+          ]
+        ]
+      },
+      {
+        "title": "Queue management",
+        "body": "FIFO မှာ အရင်ဝင်တဲ့အရာကို အရင်ထုတ်ရတယ်။ slice(1) က ပထမတစ်ခု ချန်ပြီး ကျန်အပိုင်းကို ပေးတယ်။",
+        "task": "Join နှိပ်ရင် နောက်ဆုံးမှာ C ထည့်ပါ။ Serve နှိပ်ရင် ပထမလူ ဖယ်ပါ။ အမည်တွေကို - နဲ့ ဆက်ပြီး ဗလာဆို Idle ပြပါ။ transition နဲ့ result ကို ပြင်ပါ။",
+        "starter": "import { useState } from \"react\";\nconst labels = [\"Join\", \"Serve\"];\n\nfunction transition(prev, action) {\n  const label = labels[action];\n  return prev; // TODO: update state\n}\nexport default function App() {\n  const [value, setValue] = useState([\"A\", \"B\"]);\n  const result = \"TODO\";\n  return (\n    <section>\n      {labels.map((name, i) => (\n        <button\n          key={name}\n          id={\"b\" + i}\n          onClick={() =>\n            setValue((prev) => transition(prev, i))\n          }\n        >\n          {name}\n        </button>\n      ))}\n      <output>{result}</output>\n    </section>\n  );\n}",
+        "solution": "import { useState } from \"react\";\nconst labels = [\"Join\", \"Serve\"];\n\nfunction transition(prev, action) {\n  const label = labels[action];\n  return action === 0 ? [...prev, \"C\"] : prev.slice(1);\n}\nexport default function App() {\n  const [value, setValue] = useState([\"A\", \"B\"]);\n  const result = value.join(\"-\") || \"Idle\";\n  return (\n    <section>\n      {labels.map((name, i) => (\n        <button\n          key={name}\n          id={\"b\" + i}\n          onClick={() =>\n            setValue((prev) => transition(prev, i))\n          }\n        >\n          {name}\n        </button>\n      ))}\n      <output>{result}</output>\n    </section>\n  );\n}",
+        "tests": [
+          [
+            "text",
+            "output",
+            "A-B"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "A-B-C"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "B-C"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "C"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "Idle"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "Idle"
+          ]
+        ]
+      },
+      {
+        "title": "Pagination",
+        "body": "စာမျက်နှာအညွှန်းကို 0 ကစသုံးရင် ပထမ item ရဲ့ နေရာက page ကို စာမျက်နှာတစ်ခုမှာ ပြမယ့် အရေအတွက်နဲ့ မြှောက်လို့ ရတယ်။",
+        "task": "A မှ E အထိ 2 ခုစီ ပြပါ။ နောက်ဆုံးစာမျက်နှာမှာ E ပဲ ကျန်မယ်။ Prev နဲ့ Next ကို အစွန်းကျော်မသွားအောင် စစ်ပါ။ transition နဲ့ result ကို ပြင်ပါ။",
+        "starter": "import { useState } from \"react\";\nconst labels = [\"Prev\", \"Next\"];\n\nfunction transition(prev, action) {\n  const label = labels[action];\n  return prev; // TODO: update state\n}\nexport default function App() {\n  const [value, setValue] = useState(0);\n  const result = \"TODO\";\n  return (\n    <section>\n      {labels.map((name, i) => (\n        <button\n          key={name}\n          id={\"b\" + i}\n          onClick={() =>\n            setValue((prev) => transition(prev, i))\n          }\n        >\n          {name}\n        </button>\n      ))}\n      <output>{result}</output>\n    </section>\n  );\n}",
+        "solution": "import { useState } from \"react\";\nconst labels = [\"Prev\", \"Next\"];\n\nfunction transition(prev, action) {\n  const label = labels[action];\n  return Math.max(\n    0,\n    Math.min(2, prev + (action === 0 ? -1 : 1)),\n  );\n}\nexport default function App() {\n  const [value, setValue] = useState(0);\n  const result = \"ABCDE\".slice(\n    value * 2,\n    value * 2 + 2,\n  );\n  return (\n    <section>\n      {labels.map((name, i) => (\n        <button\n          key={name}\n          id={\"b\" + i}\n          onClick={() =>\n            setValue((prev) => transition(prev, i))\n          }\n        >\n          {name}\n        </button>\n      ))}\n      <output>{result}</output>\n    </section>\n  );\n}",
+        "tests": [
+          [
+            "text",
+            "output",
+            "AB"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "AB"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "CD"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "E"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "E"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "CD"
+          ]
+        ]
+      },
+      {
+        "title": "State machine",
+        "body": "အဆင့်တစ်ခုချင်းစီမှာ လက်ခံနိုင်တဲ့ event ကို ကြိုသတ်မှတ်ပါ။ ခွင့်မပြုတဲ့ event ရောက်ရင် ရှိပြီးသား အခြေအနေကိုပဲ ပြန်ပေးပါ။",
+        "task": "Draft မှ Submit နှိပ်ရင် Pending၊ Pending မှ Approve နှိပ်ရင် Approved ပြပါ။ Reset က အမြဲ Draft ပြန်ရမယ်။ transition နဲ့ result ကို ပြင်ပါ။",
+        "starter": "import { useState } from \"react\";\nconst labels = [\"Submit\", \"Approve\", \"Reset\"];\n\nfunction transition(prev, action) {\n  const label = labels[action];\n  return prev; // TODO: update state\n}\nexport default function App() {\n  const [value, setValue] = useState(\"Draft\");\n  const result = \"TODO\";\n  return (\n    <section>\n      {labels.map((name, i) => (\n        <button\n          key={name}\n          id={\"b\" + i}\n          onClick={() =>\n            setValue((prev) => transition(prev, i))\n          }\n        >\n          {name}\n        </button>\n      ))}\n      <output>{result}</output>\n    </section>\n  );\n}",
+        "solution": "import { useState } from \"react\";\nconst labels = [\"Submit\", \"Approve\", \"Reset\"];\n\nfunction transition(prev, action) {\n  const label = labels[action];\n  return action === 2\n    ? \"Draft\"\n    : action === 0 && prev === \"Draft\"\n      ? \"Pending\"\n      : action === 1 && prev === \"Pending\"\n        ? \"Approved\"\n        : prev;\n}\nexport default function App() {\n  const [value, setValue] = useState(\"Draft\");\n  const result = value;\n  return (\n    <section>\n      {labels.map((name, i) => (\n        <button\n          key={name}\n          id={\"b\" + i}\n          onClick={() =>\n            setValue((prev) => transition(prev, i))\n          }\n        >\n          {name}\n        </button>\n      ))}\n      <output>{result}</output>\n    </section>\n  );\n}",
+        "tests": [
+          [
+            "text",
+            "output",
+            "Draft"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "Draft"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "Pending"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "Approved"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "Approved"
+          ],
+          [
+            "click",
+            "#b2"
+          ],
+          [
+            "text",
+            "output",
+            "Draft"
+          ]
+        ]
+      },
+      {
+        "title": "Nested updates",
+        "body": "Object ထဲမှာ တခြား object ပါရင် ပြောင်းမယ့်အဆင့်တိုင်းကို ပြန်ဆောက်ပါ။ မပြောင်းတဲ့ field ကို spread နဲ့ ထိန်းထားပါ။",
+        "task": "Tea နဲ့ Milk အရေအတွက်ကို ခွဲတိုးပါ။ Tea စျေး 3၊ Milk စျေး 5 ဖြစ်ပြီး ပေါင်းလဒ်ကို ပြပါ။ transition နဲ့ result ကို ပြင်ပါ။",
+        "starter": "import { useState } from \"react\";\nconst labels = [\"Tea\", \"Milk\"];\n\nfunction transition(prev, action) {\n  const label = labels[action];\n  return prev; // TODO: update state\n}\nexport default function App() {\n  const [value, setValue] = useState({\n    cart: { Tea: 0, Milk: 0 },\n  });\n  const result = \"TODO\";\n  return (\n    <section>\n      {labels.map((name, i) => (\n        <button\n          key={name}\n          id={\"b\" + i}\n          onClick={() =>\n            setValue((prev) => transition(prev, i))\n          }\n        >\n          {name}\n        </button>\n      ))}\n      <output>{result}</output>\n    </section>\n  );\n}",
+        "solution": "import { useState } from \"react\";\nconst labels = [\"Tea\", \"Milk\"];\n\nfunction transition(prev, action) {\n  const label = labels[action];\n  return {\n    ...prev,\n    cart: {\n      ...prev.cart,\n      [label]: prev.cart[label] + 1,\n    },\n  };\n}\nexport default function App() {\n  const [value, setValue] = useState({\n    cart: { Tea: 0, Milk: 0 },\n  });\n  const result =\n    value.cart.Tea * 3 + value.cart.Milk * 5;\n  return (\n    <section>\n      {labels.map((name, i) => (\n        <button\n          key={name}\n          id={\"b\" + i}\n          onClick={() =>\n            setValue((prev) => transition(prev, i))\n          }\n        >\n          {name}\n        </button>\n      ))}\n      <output>{result}</output>\n    </section>\n  );\n}",
+        "tests": [
+          [
+            "text",
+            "output",
+            "0"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "3"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "8"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "11"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "16"
+          ]
+        ]
+      },
+      {
+        "title": "Undo history",
+        "body": "အရင်တန်ဖိုးတွေကို stack ထဲ သိမ်းထားရင် နောက်ဆုံးအဆင့်ကနေ တစ်ဆင့်ချင်း ပြန်သွားနိုင်တယ်။ အခြေခံတန်ဖိုးကို မဖယ်မိအောင် ထိန်းပါ။",
+        "task": "Add အတွက် 2 တိုးပါ။ Double အတွက် နှစ်ဆလုပ်ပါ။ Undo နှိပ်ရင် တစ်ဆင့်ပြန်ပါ။ စတင်တန်ဖိုး 1 မှာ ရပ်ပါ။ transition နဲ့ result ကို ပြင်ပါ။",
+        "starter": "import { useState } from \"react\";\nconst labels = [\"Add\", \"Double\", \"Undo\"];\n\nfunction transition(prev, action) {\n  const label = labels[action];\n  return prev; // TODO: update state\n}\nexport default function App() {\n  const [value, setValue] = useState([1]);\n  const result = \"TODO\";\n  return (\n    <section>\n      {labels.map((name, i) => (\n        <button\n          key={name}\n          id={\"b\" + i}\n          onClick={() =>\n            setValue((prev) => transition(prev, i))\n          }\n        >\n          {name}\n        </button>\n      ))}\n      <output>{result}</output>\n    </section>\n  );\n}",
+        "solution": "import { useState } from \"react\";\nconst labels = [\"Add\", \"Double\", \"Undo\"];\n\nfunction transition(prev, action) {\n  const label = labels[action];\n  return action === 2\n    ? prev.length > 1\n      ? prev.slice(0, -1)\n      : prev\n    : [\n        ...prev,\n        action === 0\n          ? prev.at(-1) + 2\n          : prev.at(-1) * 2,\n      ];\n}\nexport default function App() {\n  const [value, setValue] = useState([1]);\n  const result = value.at(-1);\n  return (\n    <section>\n      {labels.map((name, i) => (\n        <button\n          key={name}\n          id={\"b\" + i}\n          onClick={() =>\n            setValue((prev) => transition(prev, i))\n          }\n        >\n          {name}\n        </button>\n      ))}\n      <output>{result}</output>\n    </section>\n  );\n}",
+        "tests": [
+          [
+            "text",
+            "output",
+            "1"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "3"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "6"
+          ],
+          [
+            "click",
+            "#b2"
+          ],
+          [
+            "text",
+            "output",
+            "3"
+          ],
+          [
+            "click",
+            "#b2"
+          ],
+          [
+            "text",
+            "output",
+            "1"
+          ],
+          [
+            "click",
+            "#b2"
+          ],
+          [
+            "text",
+            "output",
+            "1"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "2"
+          ]
+        ]
+      },
+      {
+        "title": "Quiz scoreboard",
+        "body": "မှန်တဲ့အဖြေတွေ ဆက်တိုက်ဖြေရင် အပိုမှတ်ပေးဖို့ streak နဲ့ score ကို တစ်ပြိုင်နက် ပြင်ပါ။ အမှားတစ်ခါနဲ့ streak ကို ပြန်စရမယ်။",
+        "task": "Correct ဆို streak တိုးပြီး streak အသစ်ကို score ထဲ ပေါင်းပါ။ Wrong ဆို streak သုညထားပြီး score မပြောင်းပါနဲ့။ score/streak ပုံစံ ပြပါ။ transition နဲ့ result ကို ပြင်ပါ။",
+        "starter": "import { useState } from \"react\";\nconst labels = [\"Correct\", \"Wrong\"];\n\nfunction transition(prev, action) {\n  const label = labels[action];\n  return prev; // TODO: update state\n}\nexport default function App() {\n  const [value, setValue] = useState({\n    score: 0,\n    streak: 0,\n  });\n  const result = \"TODO\";\n  return (\n    <section>\n      {labels.map((name, i) => (\n        <button\n          key={name}\n          id={\"b\" + i}\n          onClick={() =>\n            setValue((prev) => transition(prev, i))\n          }\n        >\n          {name}\n        </button>\n      ))}\n      <output>{result}</output>\n    </section>\n  );\n}",
+        "solution": "import { useState } from \"react\";\nconst labels = [\"Correct\", \"Wrong\"];\n\nfunction transition(prev, action) {\n  const label = labels[action];\n  return action === 0\n    ? {\n        score: prev.score + prev.streak + 1,\n        streak: prev.streak + 1,\n      }\n    : { ...prev, streak: 0 };\n}\nexport default function App() {\n  const [value, setValue] = useState({\n    score: 0,\n    streak: 0,\n  });\n  const result = value.score + \"/\" + value.streak;\n  return (\n    <section>\n      {labels.map((name, i) => (\n        <button\n          key={name}\n          id={\"b\" + i}\n          onClick={() =>\n            setValue((prev) => transition(prev, i))\n          }\n        >\n          {name}\n        </button>\n      ))}\n      <output>{result}</output>\n    </section>\n  );\n}",
+        "tests": [
+          [
+            "text",
+            "output",
+            "0/0"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "1/1"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "3/2"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "3/0"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "4/1"
+          ]
+        ]
+      },
+      {
+        "title": "Reducer · Undoable balance",
+        "body": "useReducer က action တစ်ခုချင်းစီအတွက် state ဘယ်လိုပြောင်းမလဲဆိုတာ function တစ်ခုမှာ စုရေးနိုင်စေတယ်။",
+        "task": "balance ကို 10 က စပါ။ Deposit က 5 တိုးပြီး Withdraw က 8 နုတ်ပါ။ လက်ကျန်မလုံလောက်ရင် အရင်တန်ဖိုး ထားပါ။",
+        "starter": "import { useReducer } from \"react\";\nfunction reducer(balance, action) {\n  return balance;\n}\nexport default function App() {\n  const [balance, dispatch] = useReducer(reducer, 10);\n  return (\n    <>\n      <button\n        id=\"in\"\n        onClick={() => dispatch(\"deposit\")}\n      >\n        Deposit\n      </button>\n      <button\n        id=\"out\"\n        onClick={() => dispatch(\"withdraw\")}\n      >\n        Withdraw\n      </button>\n      <output>{balance}</output>\n    </>\n  );\n}",
+        "solution": "import { useReducer } from \"react\";\nfunction reducer(balance, action) {\n  if (action === \"deposit\") return balance + 5;\n  return balance >= 8 ? balance - 8 : balance;\n}\nexport default function App() {\n  const [balance, dispatch] = useReducer(reducer, 10);\n  return (\n    <>\n      <button\n        id=\"in\"\n        onClick={() => dispatch(\"deposit\")}\n      >\n        Deposit\n      </button>\n      <button\n        id=\"out\"\n        onClick={() => dispatch(\"withdraw\")}\n      >\n        Withdraw\n      </button>\n      <output>{balance}</output>\n    </>\n  );\n}",
+        "tests": [
+          [
+            "text",
+            "output",
+            "10"
+          ],
+          [
+            "click",
+            "#out"
+          ],
+          [
+            "text",
+            "output",
+            "2"
+          ],
+          [
+            "click",
+            "#out"
+          ],
+          [
+            "text",
+            "output",
+            "2"
+          ],
+          [
+            "click",
+            "#in"
+          ],
+          [
+            "text",
+            "output",
+            "7"
+          ],
+          [
+            "click",
+            "#in"
+          ],
+          [
+            "text",
+            "output",
+            "12"
+          ],
+          [
+            "click",
+            "#out"
+          ],
+          [
+            "text",
+            "output",
+            "4"
+          ]
+        ]
+      },
+      {
+        "title": "Custom hook · History",
+        "body": "Custom hook တစ်ခုကို component နှစ်ခုက ခေါ်ရင် တစ်ခုစီက ကိုယ်ပိုင် state ကို ရတယ်။ hook ကို conditional ထဲမှာ ခေါ်တာ ရှောင်ပါ။",
+        "task": "useStep က လက်ရှိတန်ဖိုးနဲ့ တိုးပေးတဲ့ function ကို အတွဲလိုက် ပြန်ပေးရမယ်။ ဘယ်ဘက်က 2 စီ၊ ညာဘက်က 3 စီ တိုးပါ။",
+        "starter": "import { useState } from \"react\";\nfunction useStep(step) {\n  return [0, () => {}];\n}\nexport default function App() {\n  const [a, left] = useStep(2);\n  const [b, right] = useStep(3);\n  return (\n    <>\n      <button id=\"a\" onClick={left}>\n        Left\n      </button>\n      <button id=\"b\" onClick={right}>\n        Right\n      </button>\n      <output>\n        {a}/{b}\n      </output>\n    </>\n  );\n}",
+        "solution": "import { useState } from \"react\";\nfunction useStep(step) {\n  const [n, setN] = useState(0);\n  return [n, () => setN((old) => old + step)];\n}\nexport default function App() {\n  const [a, left] = useStep(2);\n  const [b, right] = useStep(3);\n  return (\n    <>\n      <button id=\"a\" onClick={left}>\n        Left\n      </button>\n      <button id=\"b\" onClick={right}>\n        Right\n      </button>\n      <output>\n        {a}/{b}\n      </output>\n    </>\n  );\n}",
+        "tests": [
+          [
+            "text",
+            "output",
+            "0/0"
+          ],
+          [
+            "click",
+            "#a"
+          ],
+          [
+            "text",
+            "output",
+            "2/0"
+          ],
+          [
+            "click",
+            "#b"
+          ],
+          [
+            "text",
+            "output",
+            "2/3"
+          ],
+          [
+            "click",
+            "#b"
+          ],
+          [
+            "text",
+            "output",
+            "2/6"
+          ],
+          [
+            "click",
+            "#a"
+          ],
+          [
+            "text",
+            "output",
+            "4/6"
+          ]
+        ]
+      },
+      {
+        "title": "Context · Local pricing",
+        "body": "Provider အောက်က component တွေဟာ အကြားအဆင့်တိုင်းမှာ props ပို့စရာမလိုဘဲ useContext နဲ့ လက်ရှိတန်ဖိုးကို ဖတ်နိုင်တယ်။",
+        "task": "Price ထဲမှာ Currency ကို ဖတ်ပြီး USD ဆို 5၊ JPY ဆို 750 ပြပါ။ ငွေကြေးအမည်ကိုပါ ရှေ့မှာ ထည့်ပါ။",
+        "starter": "import {\n  createContext,\n  useContext,\n  useState,\n} from \"react\";\nconst Currency = createContext(\"USD\");\nfunction Price() {\n  return <output>TODO</output>;\n}\nexport default function App() {\n  const [unit, setUnit] = useState(\"USD\");\n  return (\n    <Currency.Provider value={unit}>\n      <button\n        id=\"swap\"\n        onClick={() =>\n          setUnit(unit === \"USD\" ? \"JPY\" : \"USD\")\n        }\n      >\n        Swap\n      </button>\n      <Price />\n    </Currency.Provider>\n  );\n}",
+        "solution": "import {\n  createContext,\n  useContext,\n  useState,\n} from \"react\";\nconst Currency = createContext(\"USD\");\nfunction Price() {\n  const unit = useContext(Currency);\n  return (\n    <output>\n      {unit}\n      {unit === \"USD\" ? 5 : 750}\n    </output>\n  );\n}\nexport default function App() {\n  const [unit, setUnit] = useState(\"USD\");\n  return (\n    <Currency.Provider value={unit}>\n      <button\n        id=\"swap\"\n        onClick={() =>\n          setUnit(unit === \"USD\" ? \"JPY\" : \"USD\")\n        }\n      >\n        Swap\n      </button>\n      <Price />\n    </Currency.Provider>\n  );\n}",
+        "tests": [
+          [
+            "text",
+            "output",
+            "USD5"
+          ],
+          [
+            "click",
+            "#swap"
+          ],
+          [
+            "text",
+            "output",
+            "JPY750"
+          ],
+          [
+            "click",
+            "#swap"
+          ],
+          [
+            "text",
+            "output",
+            "USD5"
+          ]
+        ]
+      },
+      {
+        "title": "Project · Seat booking",
+        "body": "ခုံရွေးခြင်းနဲ့ ငွေချေပြီးခြင်းကို သီးခြား ထိန်းပါ။ ရောင်းပြီးသားခုံကို ပြန်ရွေးခွင့် မပေးရပါ။",
+        "task": "A နဲ့ B ကို ထပ်နှိပ်ရင် ရွေးထားတာ ပယ်ပါ။ Pay နှိပ်ရင် ရွေးထားတဲ့ခုံတွေကို ရောင်းပြီးစာရင်း ပြောင်းပါ။ ရွေးထားတဲ့ခုံဖိုး တစ်ခုံ 8 နဲ့ ရောင်းပြီးအရေအတွက်ကို / ခြားပြပါ။ transition နဲ့ result ကို ပြင်ပါ။",
+        "starter": "import { useState } from \"react\";\nconst labels = [\"A\", \"B\", \"Pay\"];\n\nfunction transition(prev, action) {\n  const label = labels[action];\n  return prev; // TODO: update state\n}\nexport default function App() {\n  const [value, setValue] = useState({\n    selected: [],\n    sold: [],\n  });\n  const result = \"TODO\";\n  return (\n    <section>\n      {labels.map((name, i) => (\n        <button\n          key={name}\n          id={\"b\" + i}\n          onClick={() =>\n            setValue((prev) => transition(prev, i))\n          }\n        >\n          {name}\n        </button>\n      ))}\n      <output>{result}</output>\n    </section>\n  );\n}",
+        "solution": "import { useState } from \"react\";\nconst labels = [\"A\", \"B\", \"Pay\"];\n\nfunction transition(prev, action) {\n  const label = labels[action];\n  return action === 2\n    ? {\n        selected: [],\n        sold: [...prev.sold, ...prev.selected],\n      }\n    : prev.sold.includes(label)\n      ? prev\n      : {\n          ...prev,\n          selected: prev.selected.includes(label)\n            ? prev.selected.filter((x) => x !== label)\n            : [...prev.selected, label],\n        };\n}\nexport default function App() {\n  const [value, setValue] = useState({\n    selected: [],\n    sold: [],\n  });\n  const result =\n    value.selected.length * 8 + \"/\" + value.sold.length;\n  return (\n    <section>\n      {labels.map((name, i) => (\n        <button\n          key={name}\n          id={\"b\" + i}\n          onClick={() =>\n            setValue((prev) => transition(prev, i))\n          }\n        >\n          {name}\n        </button>\n      ))}\n      <output>{result}</output>\n    </section>\n  );\n}",
+        "tests": [
+          [
+            "text",
+            "output",
+            "0/0"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "8/0"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "16/0"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "8/0"
+          ],
+          [
+            "click",
+            "#b2"
+          ],
+          [
+            "text",
+            "output",
+            "0/1"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "0/1"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "8/1"
+          ],
+          [
+            "click",
+            "#b2"
+          ],
+          [
+            "text",
+            "output",
+            "0/2"
+          ]
+        ]
       }
     ]
   },
@@ -300,6 +1133,124 @@
         ],
         "answer": 0,
         "why": "pathname က /products ဖြစ်တယ်။ query ကို သီးခြားထားလို့ လမ်းကြောင်းနဲ့ ကိုက်ညီတယ်။"
+      },
+      {
+        "title": "CLI option parser",
+        "body": "process.argv က ရတဲ့ argument တွေမှာ တန်ဖိုးအတွင်း = ပါနိုင်တယ်။ ပထမဆုံး = ကိုပဲ ခွဲပြီး option နာမည်ကို ဖတ်ပါ။",
+        "task": "--key=value ပုံစံတွေကို object ပြောင်းပါ။ တခြား argument ကို ကျော်ပြီး နာမည်ထပ်ရင် နောက်ဆုံးတန်ဖိုးယူပါ။",
+        "starter": "function parse(args) {\n  // TODO\n}",
+        "solution": "function parse(args) {\n  const out = Object.create(null);\n  for (const arg of args) {\n    const i = arg.indexOf(\"=\");\n    if (arg.startsWith(\"--\") && i > 2)\n      out[arg.slice(2, i)] = arg.slice(i + 1);\n  }\n  return out;\n}",
+        "tests": [
+          "parse([\"--x=a=b\"]).x===\"a=b\"",
+          "parse([\"--n=1\",\"--n=2\"]).n===\"2\"",
+          "Object.keys(parse([\"file\",\"--x\"])).length===0"
+        ]
+      },
+      {
+        "title": "Buffers & Unicode",
+        "body": "စာလုံးတစ်လုံးက UTF-8 မှာ byte တစ်ခုထက်ပို သုံးနိုင်တယ်။ chunk အလယ်မှာ စာလုံးပြတ်နေရင် အပိုင်းတိုင်းကို သီးသန့် decode လုပ်တာက စာပျက်စေတယ်။",
+        "task": "Buffer အပိုင်းတွေကို အရင်ပေါင်းပြီး UTF-8 စာသားအဖြစ် ပြန်ပေးပါ။",
+        "starter": "function decode(chunks) {\n  // TODO\n}",
+        "solution": "function decode(chunks) {\n  return Buffer.concat(chunks).toString(\"utf8\");\n}",
+        "tests": [
+          "decode([Buffer.from([226]),Buffer.from([130,172])])===\"€\"",
+          "decode([])===\"\"",
+          "decode([Buffer.from(\"Hi\"),Buffer.from(\"!\")])===\"Hi!\""
+        ]
+      },
+      {
+        "title": "Path index",
+        "body": "path.extname က နောက်ဆုံး extension ကိုပဲ ပြန်ပေးတယ်။ အက္ခရာအကြီးအသေး မတူတဲ့ suffix တွေကို ရေတွက်မတိုင်မီ တစ်ပုံစံတည်း ပြောင်းပါ။",
+        "task": "ဖိုင်တွေကို extension အလိုက် ရေတွက်ပါ။ dot ကို ထည့်ပြီး extension မရှိရင် none သုံးပါ။",
+        "starter": "function indexFiles(files) {\n  // TODO\n}",
+        "solution": "function indexFiles(files) {\n  const path = require(\"node:path\");\n  const out = {};\n  for (const f of files) {\n    const key = path.extname(f).toLowerCase() || \"none\";\n    out[key] = (out[key] ?? 0) + 1;\n  }\n  return out;\n}",
+        "tests": [
+          "indexFiles([\"a.TXT\",\"b.txt\"])[\".txt\"]===2",
+          "indexFiles([\".env\",\"README\"]).none===2",
+          "indexFiles([\"a.tar.gz\"])[\".gz\"]===1"
+        ]
+      },
+      {
+        "title": "Read JSON safely",
+        "body": "ဖိုင်ဖတ်မရတဲ့အမှားနဲ့ JSON စာသားပျက်တဲ့ အမှားဟာ ကွဲတယ်။ file ရှိမှ ဖတ်ပြီး parse လုပ်တဲ့ အဆင့်ကို ခွဲစဉ်းစားပါ။",
+        "task": "fs/promises သုံးပြီး config ဖတ်ပါ။ ဖိုင်မရှိရင် null၊ JSON မှားရင် \"invalid\"၊ မှန်ရင် object ပြန်ပေးပါ။",
+        "starter": "import fs from \"node:fs\";\nfs.writeFileSync(\"bad.json\", \"{\");\nfs.writeFileSync(\"good.json\", '{\"port\":8080}');\n\nasync function config(file) {\n  // TODO\n}",
+        "solution": "import fs from \"node:fs\";\nfs.writeFileSync(\"bad.json\", \"{\");\nfs.writeFileSync(\"good.json\", '{\"port\":8080}');\n\nasync function config(file) {\n  try {\n    return JSON.parse(\n      await require(\"node:fs/promises\").readFile(\n        file,\n        \"utf8\",\n      ),\n    );\n  } catch (e) {\n    if (e.code === \"ENOENT\") return null;\n    if (e instanceof SyntaxError) return \"invalid\";\n    throw e;\n  }\n}",
+        "tests": [
+          "(await config(\"missing.json\"))===null",
+          "(await config(\"bad.json\"))===\"invalid\"",
+          "(await config(\"good.json\")).port===8080"
+        ]
+      },
+      {
+        "title": "Event lifecycle",
+        "body": "Listener ကို ထည့်ပြီး မဖြုတ်ရင် အလုပ်ပြီးသွားလည်း ခေါ်ခံနေရမယ်။ off မှာ မူလ handler ရဲ့ reference ကိုပဲ ပေးရတယ်။",
+        "task": "bus ရဲ့ data event ကို fn နဲ့ လက်ခံပါ။ ပထမနှစ်ကြိမ်ပြီးရင် ဒီ listener တစ်ခုတည်းကို ဖြုတ်ပါ။",
+        "starter": "import { EventEmitter } from \"node:events\";\nfunction observe(register, count = false) {\n  const bus = new EventEmitter(),\n    out = [];\n  bus.on(\"data\", () => {});\n  register(bus, (v) => out.push(v));\n  for (const v of [1, 2, 3]) bus.emit(\"data\", v);\n  return count ? bus.listenerCount(\"data\") : out;\n}\n\nfunction twice(bus, fn) {\n  // TODO\n}",
+        "solution": "import { EventEmitter } from \"node:events\";\nfunction observe(register, count = false) {\n  const bus = new EventEmitter(),\n    out = [];\n  bus.on(\"data\", () => {});\n  register(bus, (v) => out.push(v));\n  for (const v of [1, 2, 3]) bus.emit(\"data\", v);\n  return count ? bus.listenerCount(\"data\") : out;\n}\n\nfunction twice(bus, fn) {\n  let n = 0;\n  function onData(v) {\n    if (++n === 2) bus.off(\"data\", onData);\n    fn(v);\n  }\n  bus.on(\"data\", onData);\n}",
+        "tests": [
+          "observe(twice).join()===\"1,2\"",
+          "observe(twice,true)===1"
+        ]
+      },
+      {
+        "title": "Stream transform",
+        "body": "Transform stream က ဝင်လာတဲ့ chunk ကို ပြောင်းပြီး နောက်အဆင့်ကို ပို့တယ်။ callback ကို chunk တစ်ခုစီအတွက် တစ်ကြိမ် ခေါ်ပေးပါ။",
+        "task": "ASCII စာသားကို အကြီးပြောင်းပေးတဲ့ Transform တည်ဆောက်ပြီး ပြန်ပေးပါ။",
+        "starter": "function convert(make, parts) {\n  const stream = make();\n  for (const part of parts) stream.write(part);\n  stream.end();\n  return stream.read()?.toString();\n}\n\nfunction upper() {\n  // TODO\n}",
+        "solution": "function convert(make, parts) {\n  const stream = make();\n  for (const part of parts) stream.write(part);\n  stream.end();\n  return stream.read()?.toString();\n}\n\nfunction upper() {\n  const { Transform } = require(\"node:stream\");\n  return new Transform({\n    transform(chunk, encoding, cb) {\n      cb(null, chunk.toString().toUpperCase());\n    },\n  });\n}",
+        "tests": [
+          "convert(upper,[\"ab\",\"c\"])===\"ABC\"",
+          "convert(upper,[\"42\",\"x\"])===\"42X\""
+        ]
+      },
+      {
+        "title": "URL query validation",
+        "body": "URLSearchParams.get က စာသား ဒါမှမဟုတ် null ပြန်ပေးတယ်။ Number ပြောင်းပြီး ကိန်းပြည့်နဲ့ အကန့်အသတ်ကို ထပ်စစ်ပါ။",
+        "task": "page ကို အနည်းဆုံး 1၊ size ကို 1 မှ 50 အတွင်း လက်ခံပါ။ မှားရင် သက်ဆိုင်ရာ default 1 နဲ့ 10 သုံးပါ။ [offset,size] ပြန်ပေးပါ။",
+        "starter": "function paging(url) {\n  // TODO\n}",
+        "solution": "function paging(url) {\n  const q = new URL(url, \"http://localhost\")\n    .searchParams;\n  const valid = (n) => Number.isInteger(n) && n > 0;\n  const p = Number(q.get(\"page\")),\n    s = Number(q.get(\"size\"));\n  const size = valid(s) && s <= 50 ? s : 10;\n  return [(valid(p) ? p - 1 : 0) * size, size];\n}",
+        "tests": [
+          "paging(\"/?page=3&size=5\").join()===\"10,5\"",
+          "paging(\"/?page=-1&size=99\").join()===\"0,10\"",
+          "paging(\"/?page=2.5\").join()===\"0,10\""
+        ]
+      },
+      {
+        "title": "Concurrent reads",
+        "body": "Promise.allSettled က ဖိုင်တစ်ခုဖတ်မရလည်း ကျန်ရလဒ်တွေကို ဆက်ယူနိုင်တယ်။ fulfilled ဖြစ်တဲ့ entry မှာ value ပါတယ်။",
+        "task": "fs/promises နဲ့ ဖိုင်တွေ တစ်ပြိုင်နက်ဖတ်ပြီး မူလအစဉ်အတိုင်း စာသားစာရင်းပြန်ပါ။ ဖတ်မရတဲ့ နေရာမှာ null ထားပါ။",
+        "starter": "import fs from \"node:fs\";\nfs.writeFileSync(\"a\", \"A\");\nfs.writeFileSync(\"b\", \"B\");\n\nasync function load(files) {\n  // TODO\n}",
+        "solution": "import fs from \"node:fs\";\nfs.writeFileSync(\"a\", \"A\");\nfs.writeFileSync(\"b\", \"B\");\n\nasync function load(files) {\n  const fs = require(\"node:fs/promises\");\n  const rows = await Promise.allSettled(\n    files.map((f) => fs.readFile(f, \"utf8\")),\n  );\n  return rows.map((r) =>\n    r.status === \"fulfilled\" ? r.value : null,\n  );\n}",
+        "tests": [
+          "JSON.stringify(await load([\"a\",\"x\",\"b\"]))==='[\"A\",null,\"B\"]'",
+          "(await load([])).length===0",
+          "(await load([\"b\",\"a\"])).join()===\"B,A\""
+        ]
+      },
+      {
+        "title": "Log pipeline",
+        "body": "JSON Lines မှာ တစ်ကြောင်းစီက သီးခြား record ပါ။ parse အမှားကို တစ်ကြောင်းချင်း ကိုင်တွယ်ရင် နောက် record တွေ မဆုံးရှုံးဘူး။",
+        "task": "file ကို ဖတ်ပြီး level က error ဖြစ်တဲ့ record ရဲ့ message တွေကို အစဉ်လိုက် ပြန်ပါ။ ပျက်တဲ့လိုင်းကို ကျော်ပါ။",
+        "starter": "import fs from \"node:fs\";\nfs.writeFileSync(\n  \"log\",\n  [\n    '{\"level\":\"error\",\"message\":\"disk\"}',\n    \"bad\",\n    '{\"level\":\"info\"}',\n    '{\"level\":\"error\",\"message\":\"timeout\"}',\n  ].join(\"\\n\"),\n);\nfs.writeFileSync(\"empty\", \"\");\n\nasync function messages(file) {\n  // TODO\n}",
+        "solution": "import fs from \"node:fs\";\nfs.writeFileSync(\n  \"log\",\n  [\n    '{\"level\":\"error\",\"message\":\"disk\"}',\n    \"bad\",\n    '{\"level\":\"info\"}',\n    '{\"level\":\"error\",\"message\":\"timeout\"}',\n  ].join(\"\\n\"),\n);\nfs.writeFileSync(\"empty\", \"\");\n\nasync function messages(file) {\n  const text = await require(\"fs/promises\").readFile(\n    file,\n    \"utf8\",\n  );\n  const out = [];\n  for (const line of text.split(\"\\n\")) {\n    try {\n      const row = JSON.parse(line);\n      if (row.level === \"error\") out.push(row.message);\n    } catch {}\n  }\n  return out;\n}",
+        "tests": [
+          "(await messages(\"log\")).join()===\"disk,timeout\"",
+          "(await messages(\"empty\")).length===0"
+        ]
+      },
+      {
+        "title": "Project · Inventory API",
+        "body": "လမ်းကြောင်း ရှိမရှိ၊ method ကို လက်ခံလား၊ ပစ္စည်းရှိလားဆိုတာ အစဉ်လိုက် စစ်ပါ။ ပစ္စည်းလက်ကျန် 0 ဆိုတာ ပစ္စည်းမရှိတာနဲ့ ကွဲတယ်။",
+        "task": "GET /items/:id မှာ stock ထဲက qty ကို [200,qty] အဖြစ် ပြန်ပါ။ query ကို ဖယ်ပါ။ လမ်းကြောင်းနဲ့ ID မရှိရင် [404,null]၊ မှန်တဲ့လမ်းကြောင်းမှာ တခြား method ဆို [405,null] ပြန်ပါ။",
+        "starter": "function route(method, url, stock) {\n  // TODO\n}",
+        "solution": "function route(method, url, stock) {\n  const match = new URL(\n    url,\n    \"http://localhost\",\n  ).pathname.match(/^\\/items\\/([^/]+)$/);\n  if (!match) return [404, null];\n  if (method !== \"GET\") return [405, null];\n  return Object.hasOwn(stock, match[1])\n    ? [200, stock[match[1]]]\n    : [404, null];\n}",
+        "tests": [
+          "route(\"GET\",\"/items/a?x=1\",{a:0}).join()===\"200,0\"",
+          "route(\"POST\",\"/items/b\",{}).join()===\"405,\"",
+          "route(\"GET\",\"/items/missing\",{}).join()===\"404,\"",
+          "route(\"GET\",\"/other\",{}).join()===\"404,\""
+        ]
       }
     ]
   },
@@ -410,6 +1361,692 @@
         ],
         "answer": 0,
         "why": ".trim က space တွေ ဖယ်တယ်။ ဗလာဖြစ်လို့ add က အစောပိုင်းမှာပဲ return လုပ်တယ်။"
+      },
+      {
+        "title": "Bounded stepper",
+        "body": "အရေအတွက် အနည်းဆုံးနဲ့ အများဆုံးကို တစ်နေရာတည်းမှာ စစ်ရင် ခလုတ်နှစ်ခုလုံးအတွက် စည်းမျဉ်း တူမယ်။",
+        "task": "စတင်တန်ဖိုး 1 ကို တစ်ကြိမ် 1 စီပြောင်းပါ။ 0 နဲ့ 2 ကြားမှာ ထိန်းပါ။ handle နဲ့ computed ကို ပြင်ပါ။",
+        "starter": "<script setup>\nimport { ref, computed } from \"vue\";\nconst labels = [\"Minus\", \"Plus\"];\nconst state = ref(1);\nfunction handle(action) {\n  const label = labels[action];\n  const prev = state.value;\n  state.value = prev; // TODO: update state\n}\nconst result = computed(() => {\n  const value = state.value;\n  return \"TODO\";\n});\n</script>\n<template>\n  <button\n    v-for=\"(name, i) in labels\"\n    :key=\"name\"\n    :id=\"'b' + i\"\n    @click=\"handle(i)\"\n  >\n    {{ name }}\n  </button>\n  <output>{{ result }}</output>\n</template>",
+        "solution": "<script setup>\nimport { ref, computed } from \"vue\";\nconst labels = [\"Minus\", \"Plus\"];\nconst state = ref(1);\nfunction handle(action) {\n  const label = labels[action];\n  const prev = state.value;\n  state.value = Math.min(\n    2,\n    Math.max(0, prev + (action === 0 ? -1 : 1)),\n  );\n}\nconst result = computed(() => {\n  const value = state.value;\n  return value;\n});\n</script>\n<template>\n  <button\n    v-for=\"(name, i) in labels\"\n    :key=\"name\"\n    :id=\"'b' + i\"\n    @click=\"handle(i)\"\n  >\n    {{ name }}\n  </button>\n  <output>{{ result }}</output>\n</template>",
+        "tests": [
+          [
+            "text",
+            "output",
+            "1"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "0"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "0"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "1"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "2"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "2"
+          ]
+        ]
+      },
+      {
+        "title": "Shopping totals",
+        "body": "စုစုပေါင်းနဲ့ ပို့ခကို လက်ရှိအရေအတွက်ကနေ တစ်ခါတည်း တွက်နိုင်တယ်။ သီးခြား သိမ်းရင် တစ်ခုနဲ့တစ်ခု မကိုက်တာ ဖြစ်နိုင်တယ်။",
+        "task": "တစ်ခု 12 တန်တယ်။ 3 ခုအောက် ပို့ခ 5၊ 3 ခုနဲ့အထက် အခမဲ့ပါ။ ခလုတ်နှိပ်တိုင်း တစ်ခုတိုးပြီး ကျသင့်ငွေ ပြပါ။ handle နဲ့ computed ကို ပြင်ပါ။",
+        "starter": "<script setup>\nimport { ref, computed } from \"vue\";\nconst labels = [\"Add\"];\nconst state = ref(1);\nfunction handle(action) {\n  const label = labels[action];\n  const prev = state.value;\n  state.value = prev; // TODO: update state\n}\nconst result = computed(() => {\n  const value = state.value;\n  return \"TODO\";\n});\n</script>\n<template>\n  <button\n    v-for=\"(name, i) in labels\"\n    :key=\"name\"\n    :id=\"'b' + i\"\n    @click=\"handle(i)\"\n  >\n    {{ name }}\n  </button>\n  <output>{{ result }}</output>\n</template>",
+        "solution": "<script setup>\nimport { ref, computed } from \"vue\";\nconst labels = [\"Add\"];\nconst state = ref(1);\nfunction handle(action) {\n  const label = labels[action];\n  const prev = state.value;\n  state.value = prev + 1;\n}\nconst result = computed(() => {\n  const value = state.value;\n  return value * 12 + (value < 3 ? 5 : 0);\n});\n</script>\n<template>\n  <button\n    v-for=\"(name, i) in labels\"\n    :key=\"name\"\n    :id=\"'b' + i\"\n    @click=\"handle(i)\"\n  >\n    {{ name }}\n  </button>\n  <output>{{ result }}</output>\n</template>",
+        "tests": [
+          [
+            "text",
+            "output",
+            "17"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "29"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "36"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "48"
+          ]
+        ]
+      },
+      {
+        "title": "Toggle selections",
+        "body": "ရွေးထားတဲ့ ID ကို စာရင်းထဲမှာ ရှာပြီး ရှိရင် ဖယ်ပါ။ မရှိရင် အသစ်ထည့်ပါ။ မူလအစဉ်ကို ထိန်းဖို့ filter သုံးနိုင်တယ်။",
+        "task": "Tea နဲ့ Rice ကို အဖွင့်အပိတ် လုပ်နိုင်အောင် ရေးပါ။ ရွေးထားတဲ့ အစဉ်အတိုင်း + နဲ့ ဆက်ပြပြီး ဗလာဆို Empty ပြပါ။ handle နဲ့ computed ကို ပြင်ပါ။",
+        "starter": "<script setup>\nimport { ref, computed } from \"vue\";\nconst labels = [\"Tea\", \"Rice\"];\nconst state = ref([]);\nfunction handle(action) {\n  const label = labels[action];\n  const prev = state.value;\n  state.value = prev; // TODO: update state\n}\nconst result = computed(() => {\n  const value = state.value;\n  return \"TODO\";\n});\n</script>\n<template>\n  <button\n    v-for=\"(name, i) in labels\"\n    :key=\"name\"\n    :id=\"'b' + i\"\n    @click=\"handle(i)\"\n  >\n    {{ name }}\n  </button>\n  <output>{{ result }}</output>\n</template>",
+        "solution": "<script setup>\nimport { ref, computed } from \"vue\";\nconst labels = [\"Tea\", \"Rice\"];\nconst state = ref([]);\nfunction handle(action) {\n  const label = labels[action];\n  const prev = state.value;\n  state.value = prev.includes(label)\n    ? prev.filter((x) => x !== label)\n    : [...prev, label];\n}\nconst result = computed(() => {\n  const value = state.value;\n  return value.join(\"+\") || \"Empty\";\n});\n</script>\n<template>\n  <button\n    v-for=\"(name, i) in labels\"\n    :key=\"name\"\n    :id=\"'b' + i\"\n    @click=\"handle(i)\"\n  >\n    {{ name }}\n  </button>\n  <output>{{ result }}</output>\n</template>",
+        "tests": [
+          [
+            "text",
+            "output",
+            "Empty"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "Tea"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "Tea+Rice"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "Rice"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "Empty"
+          ]
+        ]
+      },
+      {
+        "title": "Queue management",
+        "body": "FIFO မှာ အရင်ဝင်တဲ့အရာကို အရင်ထုတ်ရတယ်။ slice(1) က ပထမတစ်ခု ချန်ပြီး ကျန်အပိုင်းကို ပေးတယ်။",
+        "task": "Join နှိပ်ရင် နောက်ဆုံးမှာ C ထည့်ပါ။ Serve နှိပ်ရင် ပထမလူ ဖယ်ပါ။ အမည်တွေကို - နဲ့ ဆက်ပြီး ဗလာဆို Idle ပြပါ။ handle နဲ့ computed ကို ပြင်ပါ။",
+        "starter": "<script setup>\nimport { ref, computed } from \"vue\";\nconst labels = [\"Join\", \"Serve\"];\nconst state = ref([\"A\", \"B\"]);\nfunction handle(action) {\n  const label = labels[action];\n  const prev = state.value;\n  state.value = prev; // TODO: update state\n}\nconst result = computed(() => {\n  const value = state.value;\n  return \"TODO\";\n});\n</script>\n<template>\n  <button\n    v-for=\"(name, i) in labels\"\n    :key=\"name\"\n    :id=\"'b' + i\"\n    @click=\"handle(i)\"\n  >\n    {{ name }}\n  </button>\n  <output>{{ result }}</output>\n</template>",
+        "solution": "<script setup>\nimport { ref, computed } from \"vue\";\nconst labels = [\"Join\", \"Serve\"];\nconst state = ref([\"A\", \"B\"]);\nfunction handle(action) {\n  const label = labels[action];\n  const prev = state.value;\n  state.value =\n    action === 0 ? [...prev, \"C\"] : prev.slice(1);\n}\nconst result = computed(() => {\n  const value = state.value;\n  return value.join(\"-\") || \"Idle\";\n});\n</script>\n<template>\n  <button\n    v-for=\"(name, i) in labels\"\n    :key=\"name\"\n    :id=\"'b' + i\"\n    @click=\"handle(i)\"\n  >\n    {{ name }}\n  </button>\n  <output>{{ result }}</output>\n</template>",
+        "tests": [
+          [
+            "text",
+            "output",
+            "A-B"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "A-B-C"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "B-C"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "C"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "Idle"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "Idle"
+          ]
+        ]
+      },
+      {
+        "title": "Pagination",
+        "body": "စာမျက်နှာအညွှန်းကို 0 ကစသုံးရင် ပထမ item ရဲ့ နေရာက page ကို စာမျက်နှာတစ်ခုမှာ ပြမယ့် အရေအတွက်နဲ့ မြှောက်လို့ ရတယ်။",
+        "task": "A မှ E အထိ 2 ခုစီ ပြပါ။ နောက်ဆုံးစာမျက်နှာမှာ E ပဲ ကျန်မယ်။ Prev နဲ့ Next ကို အစွန်းကျော်မသွားအောင် စစ်ပါ။ handle နဲ့ computed ကို ပြင်ပါ။",
+        "starter": "<script setup>\nimport { ref, computed } from \"vue\";\nconst labels = [\"Prev\", \"Next\"];\nconst state = ref(0);\nfunction handle(action) {\n  const label = labels[action];\n  const prev = state.value;\n  state.value = prev; // TODO: update state\n}\nconst result = computed(() => {\n  const value = state.value;\n  return \"TODO\";\n});\n</script>\n<template>\n  <button\n    v-for=\"(name, i) in labels\"\n    :key=\"name\"\n    :id=\"'b' + i\"\n    @click=\"handle(i)\"\n  >\n    {{ name }}\n  </button>\n  <output>{{ result }}</output>\n</template>",
+        "solution": "<script setup>\nimport { ref, computed } from \"vue\";\nconst labels = [\"Prev\", \"Next\"];\nconst state = ref(0);\nfunction handle(action) {\n  const label = labels[action];\n  const prev = state.value;\n  state.value = Math.max(\n    0,\n    Math.min(2, prev + (action === 0 ? -1 : 1)),\n  );\n}\nconst result = computed(() => {\n  const value = state.value;\n  return \"ABCDE\".slice(value * 2, value * 2 + 2);\n});\n</script>\n<template>\n  <button\n    v-for=\"(name, i) in labels\"\n    :key=\"name\"\n    :id=\"'b' + i\"\n    @click=\"handle(i)\"\n  >\n    {{ name }}\n  </button>\n  <output>{{ result }}</output>\n</template>",
+        "tests": [
+          [
+            "text",
+            "output",
+            "AB"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "AB"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "CD"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "E"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "E"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "CD"
+          ]
+        ]
+      },
+      {
+        "title": "State machine",
+        "body": "အဆင့်တစ်ခုချင်းစီမှာ လက်ခံနိုင်တဲ့ event ကို ကြိုသတ်မှတ်ပါ။ ခွင့်မပြုတဲ့ event ရောက်ရင် ရှိပြီးသား အခြေအနေကိုပဲ ပြန်ပေးပါ။",
+        "task": "Draft မှ Submit နှိပ်ရင် Pending၊ Pending မှ Approve နှိပ်ရင် Approved ပြပါ။ Reset က အမြဲ Draft ပြန်ရမယ်။ handle နဲ့ computed ကို ပြင်ပါ။",
+        "starter": "<script setup>\nimport { ref, computed } from \"vue\";\nconst labels = [\"Submit\", \"Approve\", \"Reset\"];\nconst state = ref(\"Draft\");\nfunction handle(action) {\n  const label = labels[action];\n  const prev = state.value;\n  state.value = prev; // TODO: update state\n}\nconst result = computed(() => {\n  const value = state.value;\n  return \"TODO\";\n});\n</script>\n<template>\n  <button\n    v-for=\"(name, i) in labels\"\n    :key=\"name\"\n    :id=\"'b' + i\"\n    @click=\"handle(i)\"\n  >\n    {{ name }}\n  </button>\n  <output>{{ result }}</output>\n</template>",
+        "solution": "<script setup>\nimport { ref, computed } from \"vue\";\nconst labels = [\"Submit\", \"Approve\", \"Reset\"];\nconst state = ref(\"Draft\");\nfunction handle(action) {\n  const label = labels[action];\n  const prev = state.value;\n  state.value =\n    action === 2\n      ? \"Draft\"\n      : action === 0 && prev === \"Draft\"\n        ? \"Pending\"\n        : action === 1 && prev === \"Pending\"\n          ? \"Approved\"\n          : prev;\n}\nconst result = computed(() => {\n  const value = state.value;\n  return value;\n});\n</script>\n<template>\n  <button\n    v-for=\"(name, i) in labels\"\n    :key=\"name\"\n    :id=\"'b' + i\"\n    @click=\"handle(i)\"\n  >\n    {{ name }}\n  </button>\n  <output>{{ result }}</output>\n</template>",
+        "tests": [
+          [
+            "text",
+            "output",
+            "Draft"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "Draft"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "Pending"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "Approved"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "Approved"
+          ],
+          [
+            "click",
+            "#b2"
+          ],
+          [
+            "text",
+            "output",
+            "Draft"
+          ]
+        ]
+      },
+      {
+        "title": "Nested updates",
+        "body": "Object ထဲမှာ တခြား object ပါရင် ပြောင်းမယ့်အဆင့်တိုင်းကို ပြန်ဆောက်ပါ။ မပြောင်းတဲ့ field ကို spread နဲ့ ထိန်းထားပါ။",
+        "task": "Tea နဲ့ Milk အရေအတွက်ကို ခွဲတိုးပါ။ Tea စျေး 3၊ Milk စျေး 5 ဖြစ်ပြီး ပေါင်းလဒ်ကို ပြပါ။ handle နဲ့ computed ကို ပြင်ပါ။",
+        "starter": "<script setup>\nimport { ref, computed } from \"vue\";\nconst labels = [\"Tea\", \"Milk\"];\nconst state = ref({ cart: { Tea: 0, Milk: 0 } });\nfunction handle(action) {\n  const label = labels[action];\n  const prev = state.value;\n  state.value = prev; // TODO: update state\n}\nconst result = computed(() => {\n  const value = state.value;\n  return \"TODO\";\n});\n</script>\n<template>\n  <button\n    v-for=\"(name, i) in labels\"\n    :key=\"name\"\n    :id=\"'b' + i\"\n    @click=\"handle(i)\"\n  >\n    {{ name }}\n  </button>\n  <output>{{ result }}</output>\n</template>",
+        "solution": "<script setup>\nimport { ref, computed } from \"vue\";\nconst labels = [\"Tea\", \"Milk\"];\nconst state = ref({ cart: { Tea: 0, Milk: 0 } });\nfunction handle(action) {\n  const label = labels[action];\n  const prev = state.value;\n  state.value = {\n    ...prev,\n    cart: {\n      ...prev.cart,\n      [label]: prev.cart[label] + 1,\n    },\n  };\n}\nconst result = computed(() => {\n  const value = state.value;\n  return value.cart.Tea * 3 + value.cart.Milk * 5;\n});\n</script>\n<template>\n  <button\n    v-for=\"(name, i) in labels\"\n    :key=\"name\"\n    :id=\"'b' + i\"\n    @click=\"handle(i)\"\n  >\n    {{ name }}\n  </button>\n  <output>{{ result }}</output>\n</template>",
+        "tests": [
+          [
+            "text",
+            "output",
+            "0"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "3"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "8"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "11"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "16"
+          ]
+        ]
+      },
+      {
+        "title": "Undo history",
+        "body": "အရင်တန်ဖိုးတွေကို stack ထဲ သိမ်းထားရင် နောက်ဆုံးအဆင့်ကနေ တစ်ဆင့်ချင်း ပြန်သွားနိုင်တယ်။ အခြေခံတန်ဖိုးကို မဖယ်မိအောင် ထိန်းပါ။",
+        "task": "Add အတွက် 2 တိုးပါ။ Double အတွက် နှစ်ဆလုပ်ပါ။ Undo နှိပ်ရင် တစ်ဆင့်ပြန်ပါ။ စတင်တန်ဖိုး 1 မှာ ရပ်ပါ။ handle နဲ့ computed ကို ပြင်ပါ။",
+        "starter": "<script setup>\nimport { ref, computed } from \"vue\";\nconst labels = [\"Add\", \"Double\", \"Undo\"];\nconst state = ref([1]);\nfunction handle(action) {\n  const label = labels[action];\n  const prev = state.value;\n  state.value = prev; // TODO: update state\n}\nconst result = computed(() => {\n  const value = state.value;\n  return \"TODO\";\n});\n</script>\n<template>\n  <button\n    v-for=\"(name, i) in labels\"\n    :key=\"name\"\n    :id=\"'b' + i\"\n    @click=\"handle(i)\"\n  >\n    {{ name }}\n  </button>\n  <output>{{ result }}</output>\n</template>",
+        "solution": "<script setup>\nimport { ref, computed } from \"vue\";\nconst labels = [\"Add\", \"Double\", \"Undo\"];\nconst state = ref([1]);\nfunction handle(action) {\n  const label = labels[action];\n  const prev = state.value;\n  state.value =\n    action === 2\n      ? prev.length > 1\n        ? prev.slice(0, -1)\n        : prev\n      : [\n          ...prev,\n          action === 0\n            ? prev.at(-1) + 2\n            : prev.at(-1) * 2,\n        ];\n}\nconst result = computed(() => {\n  const value = state.value;\n  return value.at(-1);\n});\n</script>\n<template>\n  <button\n    v-for=\"(name, i) in labels\"\n    :key=\"name\"\n    :id=\"'b' + i\"\n    @click=\"handle(i)\"\n  >\n    {{ name }}\n  </button>\n  <output>{{ result }}</output>\n</template>",
+        "tests": [
+          [
+            "text",
+            "output",
+            "1"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "3"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "6"
+          ],
+          [
+            "click",
+            "#b2"
+          ],
+          [
+            "text",
+            "output",
+            "3"
+          ],
+          [
+            "click",
+            "#b2"
+          ],
+          [
+            "text",
+            "output",
+            "1"
+          ],
+          [
+            "click",
+            "#b2"
+          ],
+          [
+            "text",
+            "output",
+            "1"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "2"
+          ]
+        ]
+      },
+      {
+        "title": "Quiz scoreboard",
+        "body": "မှန်တဲ့အဖြေတွေ ဆက်တိုက်ဖြေရင် အပိုမှတ်ပေးဖို့ streak နဲ့ score ကို တစ်ပြိုင်နက် ပြင်ပါ။ အမှားတစ်ခါနဲ့ streak ကို ပြန်စရမယ်။",
+        "task": "Correct ဆို streak တိုးပြီး streak အသစ်ကို score ထဲ ပေါင်းပါ။ Wrong ဆို streak သုညထားပြီး score မပြောင်းပါနဲ့။ score/streak ပုံစံ ပြပါ။ handle နဲ့ computed ကို ပြင်ပါ။",
+        "starter": "<script setup>\nimport { ref, computed } from \"vue\";\nconst labels = [\"Correct\", \"Wrong\"];\nconst state = ref({ score: 0, streak: 0 });\nfunction handle(action) {\n  const label = labels[action];\n  const prev = state.value;\n  state.value = prev; // TODO: update state\n}\nconst result = computed(() => {\n  const value = state.value;\n  return \"TODO\";\n});\n</script>\n<template>\n  <button\n    v-for=\"(name, i) in labels\"\n    :key=\"name\"\n    :id=\"'b' + i\"\n    @click=\"handle(i)\"\n  >\n    {{ name }}\n  </button>\n  <output>{{ result }}</output>\n</template>",
+        "solution": "<script setup>\nimport { ref, computed } from \"vue\";\nconst labels = [\"Correct\", \"Wrong\"];\nconst state = ref({ score: 0, streak: 0 });\nfunction handle(action) {\n  const label = labels[action];\n  const prev = state.value;\n  state.value =\n    action === 0\n      ? {\n          score: prev.score + prev.streak + 1,\n          streak: prev.streak + 1,\n        }\n      : { ...prev, streak: 0 };\n}\nconst result = computed(() => {\n  const value = state.value;\n  return value.score + \"/\" + value.streak;\n});\n</script>\n<template>\n  <button\n    v-for=\"(name, i) in labels\"\n    :key=\"name\"\n    :id=\"'b' + i\"\n    @click=\"handle(i)\"\n  >\n    {{ name }}\n  </button>\n  <output>{{ result }}</output>\n</template>",
+        "tests": [
+          [
+            "text",
+            "output",
+            "0/0"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "1/1"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "3/2"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "3/0"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "4/1"
+          ]
+        ]
+      },
+      {
+        "title": "Watch · Change log",
+        "body": "watch က reactive တန်ဖိုး ပြောင်းသွားတဲ့အခါ တန်ဖိုးဟောင်းနဲ့ အသစ်ကို callback ဆီ ပေးတယ်။ တန်ဖိုးမပြောင်းရင် callback မခေါ်ပါဘူး။",
+        "task": "status ပြောင်းတဲ့အခါ log မှာ အဟောင်းနဲ့ အသစ်ကို / ခြားရေးပါ။ အစမှာ idle ထားပါ။",
+        "starter": "<script setup>\nimport { ref, watch } from \"vue\";\nconst status = ref(\"open\");\nconst log = ref(\"idle\");\n// TODO\n</script>\n<template>\n  <button id=\"close\" @click=\"status = 'closed'\">\n    Close\n  </button>\n  <button id=\"open\" @click=\"status = 'open'\">\n    Open\n  </button>\n  <output>{{ log }}</output>\n</template>",
+        "solution": "<script setup>\nimport { ref, watch } from \"vue\";\nconst status = ref(\"open\");\nconst log = ref(\"idle\");\nwatch(status, (next, prev) => {\n  log.value = prev + \"/\" + next;\n});\n</script>\n<template>\n  <button id=\"close\" @click=\"status = 'closed'\">\n    Close\n  </button>\n  <button id=\"open\" @click=\"status = 'open'\">\n    Open\n  </button>\n  <output>{{ log }}</output>\n</template>",
+        "tests": [
+          [
+            "text",
+            "output",
+            "idle"
+          ],
+          [
+            "click",
+            "#close"
+          ],
+          [
+            "text",
+            "output",
+            "open/closed"
+          ],
+          [
+            "click",
+            "#close"
+          ],
+          [
+            "text",
+            "output",
+            "open/closed"
+          ],
+          [
+            "click",
+            "#open"
+          ],
+          [
+            "text",
+            "output",
+            "closed/open"
+          ]
+        ]
+      },
+      {
+        "title": "Composable · Two counters",
+        "body": "Vue composable က reactive state နဲ့ ပြင်ဆင်ပေးတဲ့ function ကို အတူပြန်ပေးနိုင်တယ်။ တစ်ခါခေါ်တိုင်း သီးခြား ref အသစ် ဆောက်ပါ။",
+        "task": "useCount က count နဲ့ increment ပါတဲ့ object ပြန်ပေးပါ။ A ကို 1 စီ၊ B ကို 4 စီ တိုးပါ။",
+        "starter": "<script setup>\nimport { ref } from \"vue\";\nfunction useCount(step) {\n  return { count: ref(0), increment: () => {} };\n}\nconst a = useCount(1),\n  b = useCount(4);\n</script>\n<template>\n  <button id=\"a\" @click=\"a.increment()\">A</button>\n  <button id=\"b\" @click=\"b.increment()\">B</button>\n  <output\n    >{{ a.count.value }}/{{ b.count.value }}</output\n  >\n</template>",
+        "solution": "<script setup>\nimport { ref } from \"vue\";\nfunction useCount(step) {\n  const count = ref(0);\n  return {\n    count,\n    increment: () => (count.value += step),\n  };\n}\nconst a = useCount(1),\n  b = useCount(4);\n</script>\n<template>\n  <button id=\"a\" @click=\"a.increment()\">A</button>\n  <button id=\"b\" @click=\"b.increment()\">B</button>\n  <output\n    >{{ a.count.value }}/{{ b.count.value }}</output\n  >\n</template>",
+        "tests": [
+          [
+            "text",
+            "output",
+            "0/0"
+          ],
+          [
+            "click",
+            "#a"
+          ],
+          [
+            "text",
+            "output",
+            "1/0"
+          ],
+          [
+            "click",
+            "#b"
+          ],
+          [
+            "text",
+            "output",
+            "1/4"
+          ],
+          [
+            "click",
+            "#a"
+          ],
+          [
+            "text",
+            "output",
+            "2/4"
+          ]
+        ]
+      },
+      {
+        "title": "Writable computed · Temperature",
+        "body": "computed မှာ get နဲ့ set နှစ်ခု ထည့်နိုင်တယ်။ မူရင်း Celsius ကိုပဲ သိမ်းပြီး Fahrenheit ကို ဖတ်တဲ့အခါ ပြောင်းတွက်ပါ။ ပြန်ရေးတဲ့အခါ ပြောင်းပြန်တွက်ပါ။",
+        "task": "fahrenheit ကို ဖတ်ရင် C × 9/5 + 32 ပြန်ပါ။ F ပြင်တဲ့အခါ C ကိုပါ မှန်အောင် ပြင်ပါ။",
+        "starter": "<script setup>\nimport { ref, computed } from \"vue\";\nconst c = ref(0);\nconst fahrenheit = ref(0);\n</script>\n<template>\n  <button id=\"boil\" @click=\"fahrenheit = 212\">\n    Boil\n  </button>\n  <button id=\"room\" @click=\"c = 20\">Room</button>\n  <output>{{ c }}/{{ fahrenheit }}</output>\n</template>",
+        "solution": "<script setup>\nimport { ref, computed } from \"vue\";\nconst c = ref(0);\nconst fahrenheit = computed({\n  get: () => (c.value * 9) / 5 + 32,\n  set: (f) => {\n    c.value = ((f - 32) * 5) / 9;\n  },\n});\n</script>\n<template>\n  <button id=\"boil\" @click=\"fahrenheit = 212\">\n    Boil\n  </button>\n  <button id=\"room\" @click=\"c = 20\">Room</button>\n  <output>{{ c }}/{{ fahrenheit }}</output>\n</template>",
+        "tests": [
+          [
+            "text",
+            "output",
+            "0/32"
+          ],
+          [
+            "click",
+            "#boil"
+          ],
+          [
+            "text",
+            "output",
+            "100/212"
+          ],
+          [
+            "click",
+            "#room"
+          ],
+          [
+            "text",
+            "output",
+            "20/68"
+          ]
+        ]
+      },
+      {
+        "title": "Project · Seat booking",
+        "body": "ခုံရွေးခြင်းနဲ့ ငွေချေပြီးခြင်းကို သီးခြား ထိန်းပါ။ ရောင်းပြီးသားခုံကို ပြန်ရွေးခွင့် မပေးရပါ။",
+        "task": "A နဲ့ B ကို ထပ်နှိပ်ရင် ရွေးထားတာ ပယ်ပါ။ Pay နှိပ်ရင် ရွေးထားတဲ့ခုံတွေကို ရောင်းပြီးစာရင်း ပြောင်းပါ။ ရွေးထားတဲ့ခုံဖိုး တစ်ခုံ 8 နဲ့ ရောင်းပြီးအရေအတွက်ကို / ခြားပြပါ။ handle နဲ့ computed ကို ပြင်ပါ။",
+        "starter": "<script setup>\nimport { ref, computed } from \"vue\";\nconst labels = [\"A\", \"B\", \"Pay\"];\nconst state = ref({ selected: [], sold: [] });\nfunction handle(action) {\n  const label = labels[action];\n  const prev = state.value;\n  state.value = prev; // TODO: update state\n}\nconst result = computed(() => {\n  const value = state.value;\n  return \"TODO\";\n});\n</script>\n<template>\n  <button\n    v-for=\"(name, i) in labels\"\n    :key=\"name\"\n    :id=\"'b' + i\"\n    @click=\"handle(i)\"\n  >\n    {{ name }}\n  </button>\n  <output>{{ result }}</output>\n</template>",
+        "solution": "<script setup>\nimport { ref, computed } from \"vue\";\nconst labels = [\"A\", \"B\", \"Pay\"];\nconst state = ref({ selected: [], sold: [] });\nfunction handle(action) {\n  const label = labels[action];\n  const prev = state.value;\n  state.value =\n    action === 2\n      ? {\n          selected: [],\n          sold: [...prev.sold, ...prev.selected],\n        }\n      : prev.sold.includes(label)\n        ? prev\n        : {\n            ...prev,\n            selected: prev.selected.includes(label)\n              ? prev.selected.filter((x) => x !== label)\n              : [...prev.selected, label],\n          };\n}\nconst result = computed(() => {\n  const value = state.value;\n  return (\n    value.selected.length * 8 + \"/\" + value.sold.length\n  );\n});\n</script>\n<template>\n  <button\n    v-for=\"(name, i) in labels\"\n    :key=\"name\"\n    :id=\"'b' + i\"\n    @click=\"handle(i)\"\n  >\n    {{ name }}\n  </button>\n  <output>{{ result }}</output>\n</template>",
+        "tests": [
+          [
+            "text",
+            "output",
+            "0/0"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "8/0"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "16/0"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "8/0"
+          ],
+          [
+            "click",
+            "#b2"
+          ],
+          [
+            "text",
+            "output",
+            "0/1"
+          ],
+          [
+            "click",
+            "#b1"
+          ],
+          [
+            "text",
+            "output",
+            "0/1"
+          ],
+          [
+            "click",
+            "#b0"
+          ],
+          [
+            "text",
+            "output",
+            "8/1"
+          ],
+          [
+            "click",
+            "#b2"
+          ],
+          [
+            "text",
+            "output",
+            "0/2"
+          ]
+        ]
       }
     ]
   }

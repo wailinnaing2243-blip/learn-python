@@ -1,4 +1,5 @@
 "use client";
+import WebEditor from "./WebEditor";
 import Link from "next/link";
 import { useState } from "react";
 import { useStudy, number } from "../StudyShell";
@@ -63,6 +64,9 @@ export default function WebCourse({ slug, index }) {
             JavaScript အခြေခံမှ စတင်ရန် →
           </Link>
         )}
+        <Link className="btn primary labLink" href={"/playground/" + slug}>
+          Open {name} Playground →
+        </Link>
         <Setup slug={slug} />
         <section id="list">
           {units.map((u, i) => (
@@ -72,6 +76,17 @@ export default function WebCourse({ slug, index }) {
               </span>
               <div className="info">
                 <div className="name">{u.title}</div>
+                {u.tests && (
+                  <small className="done">
+                    Coding lab ·{" "}
+                    {
+                      u.tests.filter(
+                        (t) => typeof t === "string" || t[0] === "text",
+                      ).length
+                    }{" "}
+                    checks
+                  </small>
+                )}
                 <div className="desc" lang="my">
                   {u.body.split("။")[0]}။
                 </div>
@@ -86,14 +101,16 @@ export default function WebCourse({ slug, index }) {
     );
   function choose(i) {
     setChoice(i);
-    if (i === unit.answer)
-      update((s) => ({
-        ...s,
-        web: {
-          ...s.web,
-          [slug]: [...new Set([...(s.web?.[slug] ?? []), index])],
-        },
-      }));
+    if (i === unit.answer) complete();
+  }
+  function complete() {
+    update((s) => ({
+      ...s,
+      web: {
+        ...s.web,
+        [slug]: [...new Set([...(s.web?.[slug] ?? []), index])],
+      },
+    }));
   }
   const correct = choice === unit.answer;
   return (
@@ -106,46 +123,63 @@ export default function WebCourse({ slug, index }) {
         {done.includes(index) ? " · Completed" : ""}
       </div>
       <h1>{unit.title}</h1>
-      <div className="study">
-        <article className="box">
-          <h2>1. Learn</h2>
+      {unit.tests ? (
+        <article className="box labTask">
           <p lang="my">{unit.body}</p>
-          <pre lang="en">{unit.code}</pre>
-          <Setup slug={slug} />
+          <h2>Challenge</h2>
+          <p lang="my">{unit.task}</p>
+          <details>
+            <summary>Test cases</summary>
+            <pre>
+              {unit.tests
+                .map((t) => (typeof t === "string" ? t : t.join(" ")))
+                .join("\n")}
+            </pre>
+          </details>
         </article>
-        <section className="box">
-          <h2>2. Check your understanding</h2>
-          <p lang="my">{unit.question}</p>
-          {unit.options.map((o, i) => (
-            <button
-              key={o}
-              className="answer"
-              aria-pressed={i === choice}
-              onClick={() => choose(i)}
-            >
-              <code>{o}</code>
-            </button>
-          ))}
-          <p role="status" lang="my" className={correct ? "done" : "error"}>
-            {choice !== null &&
-              (correct
-                ? "✓ မှန်ပါတယ်။ " + unit.why
-                : "အဖြေ မမှန်သေးပါ။ နမူနာကို ပြန်ဖတ်ပြီး ထပ်ရွေးပါ။")}
-          </p>
-          {done.includes(index) && (
-            <Link
-              className="btn primary"
-              href={
-                index + 1 === units.length ? base : base + "/" + (index + 2)
-              }
-            >
-              {index + 1 === units.length
-                ? "View course progress"
-                : "Next lesson"}{" "}
-              →
-            </Link>
-          )}
-        </section>
+      ) : (
+        <div className="study">
+          <article className="box">
+            <h2>1. Learn</h2>
+            <p lang="my">{unit.body}</p>
+            <pre lang="en">{unit.code}</pre>
+            <Setup slug={slug} />
+          </article>
+          <section className="box">
+            <h2>2. Check your understanding</h2>
+            <p lang="my">{unit.question}</p>
+            {unit.options.map((o, i) => (
+              <button
+                key={o}
+                className="answer"
+                aria-pressed={i === choice}
+                onClick={() => choose(i)}
+              >
+                <code>{o}</code>
+              </button>
+            ))}
+            <p role="status" lang="my" className={correct ? "done" : "error"}>
+              {choice !== null &&
+                (correct
+                  ? "✓ မှန်ပါတယ်။ " + unit.why
+                  : "အဖြေ မမှန်သေးပါ။ နမူနာကို ပြန်ဖတ်ပြီး ထပ်ရွေးပါ။")}
+            </p>
+          </section>
+        </div>
+      )}
+      <WebEditor slug={slug} unit={unit} index={index} onPass={complete} />
+      <div id="next">
+        {done.includes(index) && (
+          <Link
+            className="btn primary"
+            href={index + 1 === units.length ? base : base + "/" + (index + 2)}
+          >
+            {index + 1 === units.length
+              ? "View course progress"
+              : "Next lesson"}{" "}
+            →
+          </Link>
+        )}
       </div>
     </>
   );
