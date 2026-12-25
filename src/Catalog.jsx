@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Artwork, Icon, number, useStudy } from "./StudyShell";
+import my from "./python-my.json";
 import { lessons } from "./lessons";
 
 const tracks = [
@@ -29,7 +30,7 @@ export default function Catalog() {
     (_, i) => (!topic || topic === group(i)) && !state.done.includes(i),
   );
   const items = lessons
-    .map(([title, desc, time, emoji], i) => {
+    .map(([title, , time, emoji], i) => {
       const done = state.done.includes(i);
       if (
         (topic && topic !== group(i)) ||
@@ -48,7 +49,9 @@ export default function Catalog() {
               {done && " · Completed"}
             </div>
             <div className="name">{title}</div>
-            <div className="desc">{desc}</div>
+            <div className="desc" lang="my">
+              {my[i][0]}
+            </div>
           </div>
           <div className="meta">
             <Icon name="clock" />
@@ -78,7 +81,7 @@ export default function Catalog() {
           <Icon name="leaf" /> Beginner to practical Python
         </div>
         <h1>Learn Python</h1>
-        <p>From your first print statement to real projects.</p>
+        <p>အခြေခံကနေ လက်တွေ့ Project အထိ</p>
         <div className="progress">
           <div className="flex">
             <span>

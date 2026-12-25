@@ -1,0 +1,416 @@
+{
+  "javascript": {
+    "name": "JavaScript",
+    "summary": "JavaScript အခြေခံကို နမူနာနဲ့ လေ့ကျင့်ပါ။",
+    "units": [
+      {
+        "title": "Variables & types",
+        "body": "const က နာမည်တစ်ခုကို တခြားတန်ဖိုးနဲ့ ပြန်သတ်မှတ်ခွင့် မပေးဘူး။ တန်ဖိုးပြန်ပြောင်းမယ်ဆိုရင် let သုံးပါ။ စာသားနဲ့ ဂဏန်းကို + နဲ့ ဆက်ရင် စာသားဖြစ်သွားနိုင်တယ်။",
+        "code": "const price = \"12\";\nlet total = Number(price);\ntotal += 3;\nconsole.log(total);",
+        "question": "Number(price) အစား price ပဲ ရေးရင် ဘာထွက်မလဲ။",
+        "options": [
+          "15",
+          "123",
+          "NaN"
+        ],
+        "answer": 1,
+        "why": "အစမှာ \"12\" ဆိုတဲ့ string ဖြစ်လို့ 3 ကို နောက်မှာ ဆက်ပေးတယ်။"
+      },
+      {
+        "title": "Functions & scope",
+        "body": "Arrow function မှာ expression တစ်ခုတည်းဆိုရင် ရလဒ်ကို အလိုအလျောက် ပြန်ပေးတယ်။ ကွင်းစကွင်းပိတ် { } နဲ့ စာကြောင်းတွေ ရေးတဲ့အခါ return လိုတယ်။",
+        "code": "const double = n => n * 2;\nfunction bill(price, qty = 1) {\n  return double(price) * qty;\n}\nconsole.log(bill(3));",
+        "question": "bill(3, 4) ရဲ့ ရလဒ်က ဘာလဲ။",
+        "options": [
+          "24",
+          "12",
+          "6"
+        ],
+        "answer": 0,
+        "why": "double(3) က 6 ပါ။ ဒုတိယ argument ပေးထားလို့ 1 အစား 4 နဲ့ မြှောက်တယ်။"
+      },
+      {
+        "title": "Objects & spread",
+        "body": "Object ထဲက property ကို dot နဲ့ ဖတ်ပါ။ ... သုံးပြီး မူရင်းရဲ့ property တွေကို object အသစ်ထဲ ကူးကာ လိုတဲ့တန်ဖိုးကို နောက်မှာ ပြင်နိုင်တယ်။ အတွင်းက object တွေကတော့ အတူတူ ရည်ညွှန်းနေဆဲပါ။",
+        "code": "const item = { name: \"Tea\", qty: 2 };\nconst copy = { ...item, qty: 5 };\nconst { name } = copy;\nconsole.log(name, item.qty);",
+        "question": "နောက်ဆုံးစာကြောင်းက ဘာထုတ်ပြမလဲ။",
+        "options": [
+          "Tea 5",
+          "undefined 2",
+          "Tea 2"
+        ],
+        "answer": 2,
+        "why": "qty အသစ်ကို copy မှာပဲ ထည့်ထားတယ်။"
+      },
+      {
+        "title": "Arrays & callbacks",
+        "body": "filter က သတ်မှတ်ချက်နဲ့ ကိုက်တဲ့ item တွေကို ရွေးတယ်။ map က ရွေးထားတဲ့ item တစ်ခုစီကို တန်ဖိုးအသစ်တစ်ခုစီ ပြောင်းပေးတယ်။",
+        "code": "const data = [1, 2, 3, 4];\nconst result = data.filter(n => n > 2)\n  .map(n => n * 10);\nconsole.log(result);",
+        "question": "result ထဲမှာ ဘာတွေ ပါမလဲ။",
+        "options": [
+          "[10, 20]",
+          "[30, 40]",
+          "[3, 4]"
+        ],
+        "answer": 1,
+        "why": "3 နဲ့ 4 ကို အရင်ရွေးပြီး တစ်ခုစီကို 10 နဲ့ မြှောက်ထားတယ်။"
+      },
+      {
+        "title": "Promises & async",
+        "body": "Promise က နောက်မှရမယ့် ရလဒ်ကို ကိုယ်စားပြုတယ်။ await ရောက်တဲ့အခါ async function က ရလဒ်ကို စောင့်နေချိန်မှာ အပြင်က code ဆက်လုပ်နိုင်တယ်။",
+        "code": "async function load() {\n  console.log(\"A\");\n  await Promise.resolve();\n  console.log(\"B\");\n}\nload();\nconsole.log(\"C\");",
+        "question": "စာလုံးတွေ ဘယ်အစဉ်နဲ့ ပေါ်မလဲ။",
+        "options": [
+          "A B C",
+          "C A B",
+          "A C B"
+        ],
+        "answer": 2,
+        "why": "A ပြပြီး await မှာ ခဏရပ်တယ်။ အပြင်က C ပြီးမှ B ကို ဆက်လုပ်တယ်။"
+      },
+      {
+        "title": "Modules & imports",
+        "body": "ဖိုင်တစ်ခုက function ကို export လုပ်ထားရင် တခြားဖိုင်မှာ import လုပ်ပြီး သုံးနိုင်တယ်။ Named export ရဲ့ နာမည်ကို တိတိကျကျ ရေးပေးပါ။",
+        "code": "// math.mjs\nexport const tax = n => n * 0.1;\n\n// app.mjs\nimport { tax } from \"./math.mjs\";\nconsole.log(tax(100));",
+        "question": "tax ကို fee ဆိုတဲ့ နာမည်နဲ့ သုံးဖို့ ဘာရေးမလဲ။",
+        "options": [
+          "import { tax as fee } from \"./math.mjs\"",
+          "import fee from \"./math.mjs\"",
+          "import { fee } from \"./math.mjs\""
+        ],
+        "answer": 0,
+        "why": "as က မူရင်း export နာမည်ကို မပြောင်းဘဲ ကိုယ့်ဖိုင်မှာ နာမည်အသစ်နဲ့ ခေါ်ခွင့်ပေးတယ်။"
+      }
+    ]
+  },
+  "react": {
+    "name": "React.js",
+    "summary": "Component တွေနဲ့ စျေးဝယ်ခြင်းတောင်း တည်ဆောက်ပါ။",
+    "units": [
+      {
+        "title": "Components & JSX",
+        "body": "React component က မျက်နှာပြင်ပေါ်မှာ ဘာပြမလဲဆိုတာ ဖော်ပြတဲ့ function ပါ။ နာမည်ကို စာလုံးအကြီးနဲ့ စပါ။ JSX ထဲမှာ JavaScript တန်ဖိုးကို { } ကြား ထည့်ရေးပါ။",
+        "code": "export default function App() {\n  const shop = \"Leaf\";\n  return <h1>{shop} Store</h1>;\n}",
+        "question": "Leaf Store အစား shop Store လို့ ပြချင်ရင် ဘာရေးမလဲ။",
+        "options": [
+          "<h1>{shop} Store</h1>",
+          "<h1>shop Store</h1>",
+          "<h1>{shop}</h1>"
+        ],
+        "answer": 1,
+        "why": "ပုံမှန်စာသားကို JSX ထဲ တိုက်ရိုက်ရေးရင် variable အဖြစ် မဖတ်ဘူး။"
+      },
+      {
+        "title": "Props",
+        "body": "မိဘ component က ကလေး component ကို အချက်အလက်ပို့ဖို့ props သုံးတယ်။ ကလေးဘက်က props ကို ဖတ်ပြီး UI ပြပါ။ တန်ဖိုးမပေးရင် သုံးမယ့် default ကိုလည်း သတ်မှတ်နိုင်တယ်။",
+        "code": "function Price({ amount = 5 }) {\n  return <b>{amount * 2}</b>;\n}\nexport default function App() {\n  return <Price amount={0} />;\n}",
+        "question": "မျက်နှာပြင်မှာ ဘယ်ဂဏန်း ပေါ်မလဲ။",
+        "options": [
+          "10",
+          "5",
+          "0"
+        ],
+        "answer": 2,
+        "why": "0 က တိကျတဲ့ တန်ဖိုးပါ။ default ကို undefined ဖြစ်မှ သုံးတယ်။"
+      },
+      {
+        "title": "Events & state",
+        "body": "useState က render တစ်ကြိမ်နဲ့ တစ်ကြိမ်ကြား တန်ဖိုးကို ထိန်းထားပေးတယ်။ onClick ကို function ပေးထားရင် နှိပ်တဲ့အချိန်မှ အလုပ်လုပ်တယ်။",
+        "code": "import { useState } from \"react\";\nexport default function App() {\n  const [qty, setQty] = useState(1);\n  return <button onClick={() => setQty(q => q + 1)}>\n    {qty}\n  </button>;\n}",
+        "question": "နှစ်ခါနှိပ်ပြီးရင် ဘာပေါ်မလဲ။",
+        "options": [
+          "3",
+          "2",
+          "1"
+        ],
+        "answer": 0,
+        "why": "အစမှာ 1 ပါ။ တစ်ခါနှိပ်တိုင်း အရင်တန်ဖိုးထက် 1 တိုးတယ်။"
+      },
+      {
+        "title": "Conditional rendering",
+        "body": "တန်ဖိုးပေါ်မူတည်ပြီး ပြမယ့် element ပြောင်းဖို့ ternary operator သုံးနိုင်တယ်။ မရောင်းနိုင်တဲ့အခါ button ကိုလည်း ပိတ်ထားပါ။",
+        "code": "export default function App() {\n  const stock = 0;\n  return <button disabled={stock === 0}>\n    {stock > 0 ? \"Add\" : \"Sold out\"}\n  </button>;\n}",
+        "question": "stock ကို 2 ထားရင် ဘယ်လိုဖြစ်မလဲ။",
+        "options": [
+          "Sold out, disabled",
+          "Add, enabled",
+          "Add, disabled"
+        ],
+        "answer": 1,
+        "why": "stock === 0 က false ဖြစ်ပြီး stock > 0 က true ဖြစ်တယ်။"
+      },
+      {
+        "title": "Lists & keys",
+        "body": "map နဲ့ ပစ္စည်းတစ်ခုစီအတွက် element ထုတ်ပါ။ အစဉ်ပြောင်းသွားလည်း React က item တစ်ခုချင်း ခွဲသိဖို့ တည်ငြိမ်တဲ့ key လိုတယ်။",
+        "code": "export default function App() {\n  const items = [{ id: 7, name: \"Tea\" },\n                 { id: 8, name: \"Tea\" }];\n  return <ul>{items.map(item =>\n    <li key={item.id}>{item.name}</li>\n  )}</ul>;\n}",
+        "question": "အမည်တူပစ္စည်းတွေကို ပြန်စီရင် ဘယ် key က သင့်တော်လဲ။",
+        "options": [
+          "item.name",
+          "Math.random()",
+          "item.id"
+        ],
+        "answer": 2,
+        "why": "ပစ္စည်းတစ်ခုစီရဲ့ id က မထပ်သလို ပြန်စီလည်း မပြောင်းဘူး။"
+      },
+      {
+        "title": "Controlled inputs",
+        "body": "input ရဲ့ value ကို state ကနေ ဖတ်ပြီး onChange မှာ ပြန်သိမ်းပါ။ စာရိုက်တိုင်း လက်ရှိတန်ဖိုးကနေ ရလဒ်အသစ် တွက်လို့ရတယ်။",
+        "code": "import { useState } from \"react\";\nexport default function App() {\n  const [text, setText] = useState(\"\");\n  return <><input value={text}\n    onChange={e => setText(e.target.value)} />\n    <p>{text.trim().length}</p></>;\n}",
+        "question": "\" Tea \" လို့ ရိုက်ရင် ဘယ်လောက် ပြမလဲ။",
+        "options": [
+          "3",
+          "5",
+          "4"
+        ],
+        "answer": 0,
+        "why": "trim() က ရှေ့နောက် space တွေကို ဖယ်ပြီးမှ အရှည်တွက်တယ်။"
+      },
+      {
+        "title": "Effects & cleanup",
+        "body": "Browser ရဲ့ timer လို ပြင်ပအရာနဲ့ ချိတ်ဆက်ဖို့ useEffect သုံးပါ။ Component ပျောက်တဲ့အခါ ပြန်ရှင်းဖို့ function တစ်ခု return လုပ်ပေးပါ။",
+        "code": "import { useEffect, useState } from \"react\";\nexport default function App() {\n  const [sec, setSec] = useState(0);\n  useEffect(() => {\n    const id = setInterval(() => setSec(s => s + 1), 1000);\n    return () => clearInterval(id);\n  }, []);\n  return <p>{sec}</p>;\n}",
+        "question": "Component ဖယ်တဲ့အခါ timer ကို ဘယ်စာကြောင်းက ရပ်ပေးလဲ။",
+        "options": [
+          "setSec(0)",
+          "return () => clearInterval(id)",
+          "return <p>{sec}</p>"
+        ],
+        "answer": 1,
+        "why": "React က effect ပြန်ပေးထားတဲ့ cleanup function ကို ခေါ်ပေးတယ်။"
+      },
+      {
+        "title": "Project · Shopping cart",
+        "body": "စျေးနှုန်းနဲ့ အရေအတွက်ကို သိရင် စုစုပေါင်းကို render တိုင်း တွက်လို့ရတယ်။ လျှော့တဲ့အခါ သုညအောက် မရောက်အောင် စစ်ပါ။ နောက်ထပ် လေ့ကျင့်ဖို့ Reset ခလုတ် ထည့်ကြည့်ပါ။",
+        "code": "import { useState } from \"react\";\nexport default function App() {\n  const [qty, setQty] = useState(1);\n  return <section>\n    <button onClick={() => setQty(q => Math.max(0, q - 1))}>-</button>\n    <button onClick={() => setQty(q => q + 1)}>+</button>\n    <p>Total {qty * 4}</p>\n  </section>;\n}",
+        "question": "အစကနေ − ၊ − ၊ + အစဉ်လိုက် နှိပ်ရင် ဘာပြမလဲ။",
+        "options": [
+          "Total 0",
+          "Total 8",
+          "Total 4"
+        ],
+        "answer": 2,
+        "why": "အရေအတွက်က 1 ကနေ 0၊ 0၊ 1 ဖြစ်သွားတယ်။ တစ်ခုကို 4 ကျတယ်။"
+      }
+    ]
+  },
+  "node": {
+    "name": "Node.js",
+    "summary": "Terminal ကနေ စပြီး JSON API တည်ဆောက်ပါ။",
+    "units": [
+      {
+        "title": "Runtime & CLI",
+        "body": "Node.js နဲ့ JavaScript ကို browser အပြင်မှာ run လို့ရတယ်။ process.argv ထဲမှာ ပထမနှစ်နေရာက Node နဲ့ ဖိုင်လမ်းကြောင်းတွေပါ။ ကိုယ်ပေးတဲ့ argument က index 2 မှာ စတယ်။",
+        "code": "// app.mjs\nconst name = process.argv[2] ?? \"Guest\";\nconsole.log(\"Hello\", name);",
+        "question": "node app.mjs Mia လို့ run ရင် ဘာထွက်မလဲ။",
+        "options": [
+          "Hello Guest",
+          "Hello Mia",
+          "Hello app.mjs"
+        ],
+        "answer": 1,
+        "why": "ပထမဆုံး argument ဖြစ်တဲ့ Mia ကို index 2 ကနေ ဖတ်တယ်။"
+      },
+      {
+        "title": "Built-in modules",
+        "body": "node: နဲ့ စတဲ့ module တွေက Node မှာ ပါပြီးသားပါ။ path က ဖိုင်လမ်းကြောင်းကို အပိုင်းခွဲဖတ်တာ၊ ပြန်ဆက်တာတွေ လုပ်ပေးတယ်။",
+        "code": "import path from \"node:path\";\nconst file = path.join(\"data\", \"sales.jan.csv\");\nconsole.log(path.extname(file));",
+        "question": "နောက်ဆုံး extension က ဘာလဲ။",
+        "options": [
+          ".csv",
+          ".jan.csv",
+          "csv"
+        ],
+        "answer": 0,
+        "why": "extname() က နောက်ဆုံး dot အပါအဝင် နောက်ဆက်တွဲကို ပြန်ပေးတယ်။"
+      },
+      {
+        "title": "Events",
+        "body": "EventEmitter ကို သုံးရင် ဖြစ်ရပ်တစ်ခုကို စောင့်နေတဲ့ function တွေ မှတ်ထားနိုင်တယ်။ on က အကြိမ်တိုင်း တုံ့ပြန်ပြီး once က ပထမတစ်ကြိမ်ပဲ အလုပ်လုပ်တယ်။",
+        "code": "import { EventEmitter } from \"node:events\";\nconst bus = new EventEmitter();\nbus.once(\"paid\", id => console.log(id));\nbus.emit(\"paid\", 7);\nbus.emit(\"paid\", 8);",
+        "question": "Console မှာ ဘာပေါ်မလဲ။",
+        "options": [
+          "7 and 8",
+          "8",
+          "7"
+        ],
+        "answer": 2,
+        "why": "ပထမ emit ပြီးတာနဲ့ once နဲ့ မှတ်ထားတဲ့ listener ကို ဖယ်လိုက်တယ်။"
+      },
+      {
+        "title": "Files & JSON",
+        "body": "ဖိုင်ထဲ သိမ်းဖို့ object ကို JSON စာသား ပြောင်းပါ။ ဖိုင်ဖတ်တဲ့အခါ utf8 ပေးရင် စာသားရမယ်။ ဒီဥပမာက demo.json ကို ရေးမှာဖြစ်လို့ လေ့ကျင့်ရေး ဖိုင်တွဲအသစ်မှာ စမ်းပါ။",
+        "code": "import { writeFile, readFile } from \"node:fs/promises\";\nawait writeFile(\"demo.json\", JSON.stringify({ qty: 3 }));\nconst text = await readFile(\"demo.json\", \"utf8\");\nconsole.log(JSON.parse(text).qty);",
+        "question": "စာသားကနေ object ပြန်ရဖို့ ဘာသုံးမလဲ။",
+        "options": [
+          "JSON.stringify(text)",
+          "JSON.parse(text)",
+          "Number(text)"
+        ],
+        "answer": 1,
+        "why": "JSON.parse က သတ်မှတ်ပုံစံမှန်တဲ့ JSON စာသားကို JavaScript တန်ဖိုးအဖြစ် ပြန်ပြောင်းပေးတယ်။"
+      },
+      {
+        "title": "Async errors",
+        "body": "await လုပ်နေတဲ့ ဖိုင်ဖတ်ခြင်း မအောင်မြင်ရင် catch မှာ အကြောင်းရင်းကို စစ်နိုင်တယ်။ ENOENT က သတ်မှတ်ထားတဲ့ ဖိုင် ဒါမှမဟုတ် လမ်းကြောင်း မရှိတာကို ပြတယ်။",
+        "code": "import { readFile } from \"node:fs/promises\";\ntry {\n  console.log(await readFile(\"missing.txt\", \"utf8\"));\n} catch (error) {\n  if (error.code !== \"ENOENT\") throw error;\n  console.log(\"File missing\");\n}",
+        "question": "ဖိုင်ဖတ်ခွင့်မရှိလို့ EACCES ရရင် ဘာဖြစ်မလဲ။",
+        "options": [
+          "throw error",
+          "File missing",
+          "undefined"
+        ],
+        "answer": 0,
+        "why": "ဖိုင်မရှိတဲ့ အမှားကိုပဲ ကိုင်တွယ်ထားလို့ တခြားအမှားကို ပြန်ပို့တယ်။"
+      },
+      {
+        "title": "HTTP server",
+        "body": "createServer က request ဝင်တိုင်း callback ကို ခေါ်တယ်။ res.end() နဲ့ response ကို အဆုံးသတ်ပါ။ ဒီဥပမာကို run ပြီး http://127.0.0.1:3000 မှာ ဖွင့်ပါ။ ရပ်ချင်ရင် Ctrl+C နှိပ်ပါ။",
+        "code": "import { createServer } from \"node:http\";\ncreateServer((req, res) => {\n  res.setHeader(\"Content-Type\", \"text/plain\");\n  res.end(req.method + \" \" + req.url);\n}).listen(3000, \"127.0.0.1\");",
+        "question": "Browser က /tea ကို GET နဲ့ တောင်းရင် ဘာရမလဲ။",
+        "options": [
+          "GET tea",
+          "POST /tea",
+          "GET /tea"
+        ],
+        "answer": 2,
+        "why": "req.url မှာ ရှေ့ဆုံး slash ပါတယ်။ method နဲ့ URL ကြား space တစ်ခု ထည့်ထားတယ်။"
+      },
+      {
+        "title": "Tests & boundaries",
+        "body": "node:assert/strict နဲ့ function ရဲ့ တကယ့်ရလဒ်နဲ့ မျှော်မှန်းရလဒ်ကို နှိုင်းပါ။ နယ်နိမိတ် မှန်မမှန် စစ်ဖို့ သတ်မှတ်ချက် အောက်နဲ့ အတိအကျ နှစ်မျိုးစမ်းပါ။",
+        "code": "import assert from \"node:assert/strict\";\nconst fee = total => total >= 50 ? 0 : 5;\nassert.equal(fee(49), 5);\nassert.equal(fee(50), 0);\nconsole.log(\"Passed\");",
+        "question": ">= ကို > ပြောင်းမိရင် ဘယ် input မှာ စမ်းသပ်ချက် ကျမလဲ။",
+        "options": [
+          "49",
+          "50",
+          "51"
+        ],
+        "answer": 1,
+        "why": "50 ဟာ 50 ထက် မကြီးလို့ ပို့ခ 5 ဖြစ်သွားမယ်။ စမ်းသပ်ချက်က 0 ကို မျှော်လင့်ထားတယ်။"
+      },
+      {
+        "title": "Project · Products API",
+        "body": "URL ရဲ့ pathname ကို စစ်ပြီး လမ်းကြောင်းအလိုက် status နဲ့ JSON ပြန်ပေးပါ။ အရင် server ကို ရပ်ပြီး ဒီဖိုင်ကို run ပါ။ /products နဲ့ /other နှစ်ခုလုံးကို စမ်းပြီး ကိုယ်တိုင် /health ထည့်ကြည့်ပါ။",
+        "code": "import { createServer } from \"node:http\";\ncreateServer((req, res) => {\n  const url = new URL(req.url, \"http://localhost\");\n  const ok = req.method === \"GET\" && url.pathname === \"/products\";\n  res.writeHead(ok ? 200 : 404, { \"Content-Type\": \"application/json\" });\n  res.end(JSON.stringify(ok ? [{ name: \"Tea\" }] : { error: \"Missing\" }));\n}).listen(3000, \"127.0.0.1\");",
+        "question": "GET /products?page=2 အတွက် ဘယ် status ရမလဲ။",
+        "options": [
+          "200",
+          "404",
+          "500"
+        ],
+        "answer": 0,
+        "why": "pathname က /products ဖြစ်တယ်။ query ကို သီးခြားထားလို့ လမ်းကြောင်းနဲ့ ကိုက်ညီတယ်။"
+      }
+    ]
+  },
+  "vue": {
+    "name": "Vue.js",
+    "summary": "Vue 3 နဲ့ ကိုယ်ပိုင် အလုပ်စာရင်း တည်ဆောက်ပါ။",
+    "units": [
+      {
+        "title": "Templates",
+        "body": "Vue ရဲ့ Single File Component မှာ script setup ထဲက တန်ဖိုးကို template ထဲမှာ တိုက်ရိုက် သုံးလို့ရတယ်။ စာသားအဖြစ် ထုတ်ပြဖို့ {{ }} ထဲမှာ expression ရေးပါ။",
+        "code": "<script setup>\nconst name = \"Mia\";\n</script>\n<template><h1>Hello {{ name }}</h1></template>",
+        "question": "ခေါင်းစီးမှာ ဘာပေါ်မလဲ။",
+        "options": [
+          "Hello name",
+          "Hello {{ name }}",
+          "Hello Mia"
+        ],
+        "answer": 2,
+        "why": "Vue က name ကို ဖတ်ပြီး Mia နဲ့ အစားထိုးတယ်။"
+      },
+      {
+        "title": "Reactive state",
+        "body": "ref က ပြောင်းလဲမှုကို Vue သိနိုင်တဲ့ တန်ဖိုးတစ်ခု ဖန်တီးပေးတယ်။ script ထဲမှာ .value နဲ့ ပြင်ပြီး template မှာတော့ အမည်ကို တိုက်ရိုက်သုံးပါ။",
+        "code": "<script setup>\nimport { ref } from \"vue\";\nconst count = ref(0);\nfunction add() { count.value++; }\n</script>\n<template><button @click=\"add\">{{ count }}</button></template>",
+        "question": "script ထဲက add မှာ 2 တိုးချင်ရင် ဘယ်လိုရေးမလဲ။",
+        "options": [
+          "count.value += 2",
+          "count += 2",
+          "count.value = 2"
+        ],
+        "answer": 0,
+        "why": "လက်ရှိတန်ဖိုးကို ဖတ်ပြီး 2 ထပ်ပေါင်းဖို့ += သုံးရတယ်။"
+      },
+      {
+        "title": "Binding & events",
+        "body": ":disabled က disabled attribute ကို JavaScript တန်ဖိုးနဲ့ ချိတ်တယ်။ @click က နှိပ်တဲ့အခါ လုပ်မယ့်အရာကို သတ်မှတ်တယ်။",
+        "code": "<script setup>\nimport { ref } from \"vue\";\nconst left = ref(2);\n</script>\n<template>\n  <button :disabled=\"left === 0\" @click=\"left--\">{{ left }}</button>\n</template>",
+        "question": "နှစ်ခါနှိပ်ပြီးရင် button အခြေအနေ ဘယ်လိုလဲ။",
+        "options": [
+          "1, enabled",
+          "0, disabled",
+          "0, enabled"
+        ],
+        "answer": 1,
+        "why": "left သုညဖြစ်တဲ့အခါ disabled အတွက် true ရတယ်။"
+      },
+      {
+        "title": "Forms & v-model",
+        "body": "v-model က input နဲ့ state နှစ်ဖက်စလုံးကို ချိတ်ထားပေးတယ်။ .trim ထည့်ရင် ရိုက်ထည့်တဲ့ စာသားရဲ့ ဘေးနှစ်ဖက်က space တွေကို ဖယ်ပြီး သိမ်းတယ်။",
+        "code": "<script setup>\nimport { ref } from \"vue\";\nconst task = ref(\"\");\n</script>\n<template>\n  <input v-model.trim=\"task\" />\n  <p>{{ task.length }}</p>\n</template>",
+        "question": "\" Read \" ရိုက်ပြီးရင် အရှည် ဘယ်လောက်လဲ။",
+        "options": [
+          "6",
+          "5",
+          "4"
+        ],
+        "answer": 2,
+        "why": "ဘေးက space နှစ်ခု မပါလို့ Read ရဲ့ စာလုံးလေးလုံးပဲ ကျန်တယ်။"
+      },
+      {
+        "title": "Lists & conditions",
+        "body": "v-if က အခြေအနေမှန်မှ element ကို ပြတယ်။ v-for က စာရင်းတစ်ခုစီအတွက် element တစ်ခု ဖန်တီးပေးတယ်။ key မှာ တစ်ခုစီရဲ့ ကိုယ်ပိုင် id ကို သုံးပါ။",
+        "code": "<script setup>\nconst tasks = [{ id: 1, text: \"Read\" }];\n</script>\n<template>\n  <p v-if=\"!tasks.length\">Empty</p>\n  <ul v-else>\n    <li v-for=\"t in tasks\" :key=\"t.id\">{{ t.text }}</li>\n  </ul>\n</template>",
+        "question": "tasks ကို [] ပြောင်းရင် ဘာပြမလဲ။",
+        "options": [
+          "Empty",
+          "Read",
+          "undefined"
+        ],
+        "answer": 0,
+        "why": "length က 0 ဖြစ်လို့ !tasks.length မှန်သွားတယ်။"
+      },
+      {
+        "title": "Computed values",
+        "body": "computed က မူရင်း state ပြောင်းမှ လိုအပ်တဲ့အခါ ရလဒ်ကို ပြန်တွက်ပေးတယ်။ ပြီးသွားတဲ့ အလုပ်အရေအတွက်ကို သီးခြား state တစ်ခုထပ်ပြီး လိုက်ပြင်စရာ မလိုတော့ဘူး။",
+        "code": "<script setup>\nimport { ref, computed } from \"vue\";\nconst done = ref([true, false, true]);\nconst total = computed(() => done.value.filter(Boolean).length);\n</script>\n<template><p>{{ total }}</p></template>",
+        "question": "total ရဲ့ လက်ရှိတန်ဖိုး ဘယ်လောက်လဲ။",
+        "options": [
+          "3",
+          "2",
+          "1"
+        ],
+        "answer": 1,
+        "why": "filter(Boolean) က true ဖြစ်တဲ့ နှစ်ခုပဲ ချန်ထားတယ်။"
+      },
+      {
+        "title": "Props & emits",
+        "body": "မိဘက props နဲ့ စာသားပို့တယ်။ ကလေးက ခလုတ်နှိပ်တာကို emit နဲ့ ပြန်အကြောင်းကြားတယ်။ အောက်က ဖိုင်နှစ်ခုကို src ထဲမှာ ယှဉ်ထားပါ။",
+        "code": "<!-- Task.vue -->\n<script setup>\ndefineProps({ label: String });\nconst emit = defineEmits([\"finish\"]);\n</script>\n<template><button @click=\"emit('finish')\">{{ label }}</button></template>\n\n<!-- App.vue -->\n<script setup>\nimport Task from \"./Task.vue\";\nimport { ref } from \"vue\";\nconst text = ref(\"Read\");\n</script>\n<template><Task :label=\"text\" @finish=\"text = 'Done'\" /></template>",
+        "question": "ကလေးက ပို့တဲ့ event အမည်က ဘာလဲ။",
+        "options": [
+          "click",
+          "label",
+          "finish"
+        ],
+        "answer": 2,
+        "why": "click က ခလုတ်ရဲ့ event ပါ။ emit က မိဘဆီ finish ကို ပို့တယ်။"
+      },
+      {
+        "title": "Project · Task list",
+        "body": "form ကို submit လုပ်တဲ့အခါ စာမျက်နှာ ပြန်မတက်အောင် .prevent သုံးပါ။ အလုပ်အသစ် ထည့်ပြီးရင် input ကို ရှင်းပေးပါ။ ပြီးရင် အလုပ်တစ်ခုစီအတွက် ဖျက်တဲ့ခလုတ် ထပ်ရေးကြည့်ပါ။",
+        "code": "<script setup>\nimport { ref } from \"vue\";\nconst text = ref(\"\");\nconst tasks = ref([]);\nlet id = 0;\nfunction add() {\n  if (!text.value) return;\n  tasks.value.push({ id: ++id, name: text.value });\n  text.value = \"\";\n}\n</script>\n<template>\n  <form @submit.prevent=\"add\">\n    <input v-model.trim=\"text\" /><button>Add</button>\n  </form>\n  <ul><li v-for=\"t in tasks\" :key=\"t.id\">{{ t.name }}</li></ul>\n</template>",
+        "question": "Space တွေပဲ ရိုက်ပြီး Add နှိပ်ရင် ဘာဖြစ်မလဲ။",
+        "options": [
+          "No task added",
+          "One blank task",
+          "Page reloads"
+        ],
+        "answer": 0,
+        "why": ".trim က space တွေ ဖယ်တယ်။ ဗလာဖြစ်လို့ add က အစောပိုင်းမှာပဲ return လုပ်တယ်။"
+      }
+    ]
+  }
+}

@@ -504,3 +504,72 @@ textarea {
     padding: 7px 11px;
   }
 }
+
+.courseTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 22px;
+  padding: 5px;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  border-radius: 16px;
+}
+.courseTabs a {
+  flex: 1;
+  justify-content: center;
+  font-weight: 700;
+  padding: 10px;
+  border-radius: 11px;
+  font-size: 15px;
+}
+.courseTabs a:hover {
+  background: var(--soft);
+}
+.courseTabs a[aria-current] {
+  background: #067957;
+  color: white;
+}
+[lang="my"],
+.box p,
+.hero p,
+#feedback,
+.setup summary {
+  font-family: DM, "Myanmar Text", "Noto Sans Myanmar", sans-serif;
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+}
+.setup {
+  margin: 18px 0;
+}
+.setup summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 700;
+}
+.answer {
+  margin: 10px 0;
+  width: 100%;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 15px;
+}
+.answer[aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--green);
+}
+@media (max-width: 560px) {
+  .courseTabs a {
+    font-size: 13px;
+    padding: 8px 5px;
+  }
+  .courseTabs {
+    gap: 3px;
+  }
+  .box pre {
+    overflow-wrap: anywhere;
+  }
+}

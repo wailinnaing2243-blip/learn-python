@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import my from "./python-my.json";
 import { lessons } from "./lessons";
 import { Icon, number, useStudy } from "./StudyShell";
 
@@ -13,11 +14,11 @@ export default function Editor({ index }) {
     ,
     time,
     ,
-    body,
+    ,
     example,
-    challenge,
+    ,
     target,
-    hint,
+    ,
     solution,
     checks,
     extension,
@@ -70,16 +71,14 @@ export default function Editor({ index }) {
       if (failed || error) {
         setStatus("error");
         setFeedback(
-          failed
-            ? "Check failed — " + failed
-            : "Check your code and try again.",
+          failed ? "Check failed — " + failed : "Code ကို စစ်ပြီး ထပ်စမ်းပါ။",
         );
         return;
       }
       if (free) return;
       if (output.trimEnd() !== target) {
         setFeedback(
-          "Compare your result with the expected output. Check spacing and capitalization too.",
+          "Expected output နဲ့ ပြန်တိုက်ကြည့်ပါ။ Space နဲ့ စာလုံးအကြီးအသေးကိုပါ စစ်ပါ။",
         );
         return;
       }
@@ -87,10 +86,10 @@ export default function Editor({ index }) {
       setStatus("done");
       setFeedback(
         new Set([...state.done, index]).size === lessons.length
-          ? "Course complete!"
+          ? "သင်တန်း ပြီးပါပြီ။"
           : checks
-            ? "All " + checks.length + " checks passed! Lesson complete."
-            : "Output matched! Lesson complete.",
+            ? "စစ်ဆေးချက် " + checks.length + " ခုလုံး အောင်ပါတယ်။ သင်ခန်းစာ ပြီးပါပြီ။"
+            : "အဖြေမှန်ပါတယ်။ သင်ခန်းစာ ပြီးပါပြီ။",
       );
     }
     try {
@@ -144,21 +143,21 @@ export default function Editor({ index }) {
           {!free && (
             <article className="box">
               <h2>1. Learn</h2>
-              <p>{body}</p>
+              <p lang="my">{my[index][1]}</p>
               <pre id="example">{example}</pre>
               <h2>2. Try it</h2>
-              <p>Run the example, then edit it. {challenge}</p>
+              <p lang="my">နမူနာကို Run code နှိပ်ပြီး စမ်းကြည့်ပါ။ {my[index][2]}</p>
               {checks && (
                 <p className="note">
-                  Keep the sample print call. Your function must also pass{" "}
-                  {checks.length} extra checks.
+                  နမူနာ print ကို ထားပေးပါ။ ထပ်ဆောင်းစစ်ဆေးချက် {checks.length} ခုလုံး
+                  အောင်ရပါမယ်။
                 </p>
               )}
               <strong>Expected output</strong>
               <pre id="target">{target}</pre>
               <details>
                 <summary>Hint</summary>
-                <p>{hint}</p>
+                <p lang="my">{my[index][3]}</p>
               </details>
               <details>
                 <summary>Show solution</summary>
@@ -167,10 +166,7 @@ export default function Editor({ index }) {
               {extension && (
                 <details>
                   <summary>Try on your computer</summary>
-                  <p>
-                    Use a local Python 3 installation for this optional
-                    exercise.
-                  </p>
+                  <p>ဒီလေ့ကျင့်ခန်းကို ကိုယ့်စက်မှာ Python 3 နဲ့ စမ်းကြည့်ပါ။</p>
                   <pre id="desktop">{extension}</pre>
                 </details>
               )}

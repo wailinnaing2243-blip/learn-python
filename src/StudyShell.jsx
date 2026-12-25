@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { paint } from "./paint";
 import { paths } from "./paths";
+import courses from "./courses/data.json";
 import { lessons } from "./lessons";
 
 const StudyContext = createContext(null);
@@ -90,7 +91,11 @@ export function StudyShell({ children }) {
             <Link
               id="home"
               className={path === "/playground" ? "" : "active"}
-              href="/"
+              href={
+                path.startsWith("/courses/")
+                  ? path.split("/").slice(0, 3).join("/")
+                  : "/"
+              }
             >
               <Icon name="book" />
               Lessons
@@ -114,7 +119,26 @@ export function StudyShell({ children }) {
           </button>
         </div>
       </header>
-      <main className="wrap">{state && children}</main>
+      <main className="wrap">
+        <div className="courseTabs" role="navigation" aria-label="Courses">
+          <Link
+            href="/"
+            aria-current={path.startsWith("/courses/") ? undefined : "page"}
+          >
+            Python
+          </Link>
+          {Object.entries(courses).map(([id, c]) => (
+            <Link
+              key={id}
+              href={"/courses/" + id}
+              aria-current={path.split("/")[2] === id ? "page" : undefined}
+            >
+              {c.name}
+            </Link>
+          ))}
+        </div>
+        {state && children}
+      </main>
     </StudyContext.Provider>
   );
 }
